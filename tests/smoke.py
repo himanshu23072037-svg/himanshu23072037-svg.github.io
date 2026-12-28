@@ -27,6 +27,10 @@ with sync_playwright() as p:
     page.clock.install(time='2026-04-30T22:29:55Z')
     page.clock.pause_at('2026-04-30T22:29:57Z')
     page.add_init_script("""window.sounds=[]
+    localStorage.setItem('study-orbit-alarms-v1-test', JSON.stringify([
+      {due:Date.now()+1000,sound:0,volume:50,minutes:1}]))
+    localStorage.setItem('study-orbit-alarms-v1-other','[]')
+    localStorage.setItem('keep','ok')
     const start=AudioBufferSourceNode.prototype.start
     AudioBufferSourceNode.prototype.start=function(...args){
       sounds.push([this.context.state,this.buffer.getChannelData(0).some(x=>x!==0)])
@@ -57,89 +61,11 @@ with sync_playwright() as p:
     advance(1000)
     assert '00:00:30' in total.inner_text()
     click('Open menu')
-    page.locator(".menu-shade").get_by_text("Alarm",exact=True).click()
-    dialog=page.locator('dialog.orbit-alarm')
-    assert dialog.evaluate("d=>d.scrollWidth<=d.clientWidth")
-    def field(name):
-        return dialog.locator('[name='+name+']')
-    for i in range(20):
-        field('sound').select_option(str(i))
-        click('Preview')
-    assert all(sound[1] for sound in page.evaluate('sounds.slice(-20)'))
-    for n in [5,10,15,30,45,60]:
-        click(str(n))
-        assert field('minutes').input_value()==str(n)
-    field('minutes').fill('1')
-    field('volume').fill('12')
-    field('fade').check()
-    field('repeat').check()
-    click('Add alarm')
-    field('mode').select_option('clock')
-    field('time').fill('04:03')
-    click('Add alarm')
-    click('Edit')
-    assert field('volume').input_value()=='12' and field('fade').is_checked()
-    click('Save changes')
-    click('Close')
-    count=page.evaluate('sounds.length')
-    advance(60000)
-    assert dialog.is_visible() and page.evaluate('sounds.length')==count+1
-    click('Stop')
-    advance(60000)
-    click('Snooze 5 min')
-    advance(19000)
-    click('Stop')
-    advance(281000)
-    click('Stop')
-    click('Delete')
-    assert not dialog.locator('article').count()
-    click('Close')
-    click('Alarm')
-    assert dialog.is_visible() and not errors
-    for _ in range(2):
-        field('minutes').fill('1')
-        click('Add alarm')
-    page.reload()
-    page.locator('.alarm-open').wait_for()
-    click('Alarm')
-    assert dialog.locator('article').count()==2
-    assert dialog.locator('output').first.inner_text()=='00:01:00'
-    click('Close')
-    advance(90000)  # delayed callbacks after suspension
-    assert dialog.is_visible()
-    click('Stop')
-    assert dialog.locator('output').inner_text()=='Time’s up!'
-    click('Stop')
-    assert not dialog.locator('article').count()
+    menu=page.locator(".menu-shade")
+    menu.get_by_text("Pomodoro",exact=True).first.wait_for()
+    assert not menu.get_by_text("Alarm",exact=True).count()
+    assert not page.locator(".alarm-open,.orbit-alarm").count()
+    assert page.evaluate("""!Object.keys(localStorage).some(k=>k.startsWith('study-orbit-alarms-v1-'))
+        && localStorage.keep==='ok' && sounds.length===0""")
     assert not errors
-    field('mode').select_option('clock')
-    field('time').fill('04:12')
-    field('repeat').check()
-    click('Add alarm')
-    click('Close')
-    advance(180000)
-    click('Stop')
-    assert dialog.locator('output').inner_text().startswith('23:59:')
-    click('Delete')
-    assert not errors
-
-    # Real browser timers, no simulated clock. Seed an alarm close to its deadline.
-    live=browser.new_page()
-    live.on('pageerror',lambda error:errors.append(error))
-    live.route('https://www.gstatic.com/firebasejs/**',lambda r:r.fulfill(content_type='text/javascript',headers={'Access-Control-Allow-Origin':'*'},body=mock))
-    live.add_init_script("""localStorage.setItem('study-orbit-alarms-v1-test',JSON.stringify([
-      {id:'real',sound:0,volume:30,minutes:1,due:Date.now()+4000}]))
-      const start=AudioBufferSourceNode.prototype.start
-      AudioBufferSourceNode.prototype.start=function(...args){
-        window.playback={state:this.context.state,loop:this.loop,when:Date.now()}
-        return start.apply(this,args)
-      }""")
-    live.goto('http://127.0.0.1:8000')
-    live.locator('.alarm-open').click()
-    live.locator('.orbit-alarm [data-close]').click()
-    live.get_by_text('Time’s up!',exact=True).wait_for(timeout=6500)
-    assert live.evaluate("""playback.state==='running' && playback.loop &&
-      playback.when>=JSON.parse(localStorage.getItem('study-orbit-alarms-v1-test'))[0].due""")
-    live.get_by_role('button',name='Stop',exact=True).click()
-    assert not errors
-    print('Study day, breaks, alarm controls, persistence and audio checks passed')
+    print("Study day, date, focus, break history and alarm removal passed")
