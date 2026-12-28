@@ -2,3 +2,14 @@
 
 .study-date{display:block;font:500 13px/1.5 Arial,sans-serif;letter-spacing:normal;margin-top:4px;color:var(--sub)}
 button.home-break-total{width:100%;padding:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink)}
+
+/* Home study-day total: reuses the existing goal total and theme. */
+.home-heading{gap:12px}
+.today-top{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-shrink:0}
+.today-top-total{display:flex;align-items:center;gap:11px;padding:9px 15px;background:var(--card);border:1px solid var(--tone);border-radius:12px;white-space:nowrap}
+.today-top-total>svg{width:24px;height:24px;color:var(--tone);flex-shrink:0}
+.today-top-value{display:flex;flex-direction:column;gap:3px}
+.today-top-value small{font-size:12px;color:var(--sub)}
+.today-top-value strong{font-size:23px;font-weight:700;line-height:1.15;color:var(--ink);font-variant-numeric:tabular-nums}
+@media(max-width:650px){.today-top{gap:6px}.today-top-total{padding:7px 9px;gap:6px}.today-top-total>svg{width:19px;height:19px}.today-top-value strong{font-size:17px}.today-top-value small{font-size:11px}}
+@media(max-width:420px){.home-heading{flex-wrap:wrap}.today-top{margin-left:auto}}
