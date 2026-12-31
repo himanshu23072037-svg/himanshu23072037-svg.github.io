@@ -35,3 +35,60 @@ button.home-break-total{width:100%;padding:12px;border:1px solid var(--line);bac
 .orbit-order-actions .link{margin-right:auto}
 .orbit-order-error{color:var(--ink);font-size:12px;border-left:3px solid #e06363;padding:8px}
 @media(max-width:480px){.orbit-order-group-head,.orbit-order-row{padding-right:8px}.orbit-order-actions{justify-content:flex-end}.orbit-order-actions .link{margin-right:0}.orbit-order-actions button{flex:1 1 auto}}
+
+
+/* Timer accent follows Themes > Accent, with a wallpaper-aware contrast pair. */
+body .hero[data-light-wall]{
+  --timer-accent:var(--darkAccent,#c7afff);
+  --timer-on-accent:#16161c;
+  --timer-control-bg:rgba(15,17,25,.84);
+  --timer-shadow:0 1px 3px #000,0 2px 10px #0009;
+}
+body .hero[data-light-wall=true]{
+  --timer-accent:var(--lightAccent,#6840c7);
+  --timer-on-accent:#fff;
+  --timer-control-bg:rgba(255,255,255,.9);
+  --timer-shadow:0 1px 2px #fffc,0 1px 8px #fff9;
+}
+body .hero[data-light-wall] :is(.digits,.hero-break){
+  color:var(--timer-accent);
+  text-shadow:var(--timer-shadow);
+}
+body .hero[data-light-wall] .primary{
+  background:var(--timer-accent);
+  color:var(--timer-on-accent);
+  box-shadow:none;
+}
+body .hero[data-light-wall] .primary:hover{
+  background:var(--timer-accent);
+  color:var(--timer-on-accent);
+  filter:brightness(1.06);
+}
+body .hero[data-light-wall] :is(.choose,.finish,.timer-mode-label,.expand,.fullExam){
+  background:var(--timer-control-bg);
+  color:var(--timer-accent);
+  border:1px solid color-mix(in srgb,var(--timer-accent) 45%,transparent);
+}
+body .hero[data-light-wall] :is(.choose,.finish,.expand):hover{
+  background:var(--timer-control-bg);
+  color:var(--timer-accent);
+  border-color:var(--timer-accent);
+}
+body .hero[data-light-wall] button:focus-visible{
+  outline:2px solid var(--timer-accent);
+  outline-offset:3px;
+}
+/* Match live totals, goal and break durations without changing subject icons. */
+.today-top-value strong,.home-subject b,.home-goal .goal h2,.home-goal .ring strong,
+button.home-break-total strong,.restClock,.break-summary>div:first-child strong,
+.break-history tbody td:last-child,.pinned-features button small{
+  color:var(--tone);
+}
+.wall-preview>span{
+  color:var(--darkAccent,#c7afff);
+  text-shadow:0 1px 3px #000,0 2px 8px #0009;
+}
+.wall-preview>span.dark-preview-text{
+  color:var(--lightAccent,#6840c7);
+  text-shadow:0 1px 2px #fffc,0 1px 8px #fff9;
+}
