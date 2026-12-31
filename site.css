@@ -92,3 +92,23 @@ button.home-break-total strong,.restClock,.break-summary>div:first-child strong,
   color:var(--lightAccent,#6840c7);
   text-shadow:0 1px 2px #fffc,0 1px 8px #fff9;
 }
+
+/* Muted comfort palette: avoid pure white/black, keep readable contrast. */
+body[data-theme="Dusk Comfort"]{--page:#242927;--card:#303733;--ink:#e1e5de;--sub:#bcc6bd;--line:#4c5951;--deep:#242927;color-scheme:dark}
+body[data-theme="Warm Reading"]{--page:#e9e2d4;--card:#f2ecdf;--ink:#373830;--sub:#5d5c50;--line:#c8bfae;--deep:#f2ecdf;color-scheme:light}
+body[data-theme="Quiet Sage"]{--page:#e0e6dc;--card:#edf0e7;--ink:#303b32;--sub:#526454;--line:#c2ccc0;--deep:#edf0e7;color-scheme:light}
+body[data-accent="Muted Sage"],[data-swatch="Muted Sage"]{--lightAccent:#3d634b;--darkAccent:#b7c9ab}
+body[data-accent="Dusty Blue"],[data-swatch="Dusty Blue"]{--lightAccent:#42617c;--darkAccent:#a9c1d6}
+body[data-accent="Soft Copper"],[data-swatch="Soft Copper"]{--lightAccent:#805138;--darkAccent:#dcb99d}
+body[data-accent="Warm Grey"],[data-swatch="Warm Grey"]{--lightAccent:#585d53;--darkAccent:#c6c9bc}
+.comfort-preset{background:var(--chip);border:1px solid var(--line);border-radius:13px;padding:12px;display:grid;gap:5px;margin-bottom:16px}
+.comfort-preset strong{font-size:16px;color:var(--ink)}
+.comfort-preset .link{justify-self:start;padding:7px 0}
+.timer-mode-switch{display:grid;justify-items:center;gap:5px;max-width:100%}
+body .hero[data-light-wall] .modes{background:var(--timer-control-bg);border:1px solid color-mix(in srgb,var(--timer-accent) 40%,transparent);max-width:100%;gap:3px}
+body .hero[data-light-wall] .modes button{color:var(--timer-accent);min-height:40px;padding:8px 15px;background:transparent;box-shadow:none}
+body .hero[data-light-wall] .modes button[aria-pressed=true]{color:var(--timer-on-accent);background:var(--timer-accent);box-shadow:none}
+body .hero[data-light-wall] .modes button:not([aria-pressed=true]):hover{background:color-mix(in srgb,var(--timer-accent) 15%,var(--timer-control-bg));color:var(--timer-accent)}
+body .hero[data-light-wall] .modes button:disabled{opacity:.68}
+body .hero[data-light-wall] .timer-mode-detail{color:var(--timer-accent);text-shadow:var(--timer-shadow);font-size:12px;line-height:1.3}
+@media(max-width:450px){body .hero[data-light-wall] .modes button{padding:8px 11px;font-size:13px;min-height:44px}.timer-mode-switch{gap:4px}}
