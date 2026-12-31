@@ -209,3 +209,7 @@ body[data-theme="Aurora Glass"] .orbit-day-event[data-kind=study] .orbit-day-dur
 @media(max-width:700px){body[data-theme="Aurora Glass"]{background-attachment:scroll}body[data-theme="Aurora Glass"] nav{background:#191b2bed;border-top:1px solid #51425e;backdrop-filter:blur(12px)}body[data-theme="Aurora Glass"] .hero{min-height:260px}body[data-theme="Aurora Glass"] .hero:fullscreen{min-height:0}body[data-theme="Aurora Glass"] main{width:94%}}
 @media(max-width:480px){body[data-theme="Aurora Glass"] .studyCalendar{gap:4px}body[data-theme="Aurora Glass"] .studyCalendar button.studyCell{min-height:57px;padding:5px 3px}body[data-theme="Aurora Glass"] .studyCalendar button.studyCell b{font-size:12px}body[data-theme="Aurora Glass"] .studyCalendar button.studyCell span{font-size:10px}body[data-theme="Aurora Glass"] .insights[data-period=Month]{gap:10px}.orbit-time-labels small{font-size:9px}.orbit-time-labels small:nth-child(even){display:none}}
 @media(prefers-reduced-motion:reduce){body[data-theme="Aurora Glass"] *{scroll-behavior:auto!important;transition:none!important;animation-duration:.01ms!important}}
+
+/* Aurora Glass: zero study time stays visually empty, distinct from future dates. */
+body[data-theme="Aurora Glass"] .insights button.studyCell[data-level="0"]:not(.future){background:transparent;color:var(--sub);border:1px solid #403950}
+body[data-theme="Aurora Glass"] .insights .hourKey i[data-level="0"]{background:transparent;border:1px solid #767087}
