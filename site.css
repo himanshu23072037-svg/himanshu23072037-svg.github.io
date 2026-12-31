@@ -13,3 +13,25 @@ button.home-break-total{width:100%;padding:12px;border:1px solid var(--line);bac
 .today-top-value strong{font-size:23px;font-weight:700;line-height:1.15;color:var(--ink);font-variant-numeric:tabular-nums}
 @media(max-width:650px){.today-top{gap:6px}.today-top-total{padding:7px 9px;gap:6px}.today-top-total>svg{width:19px;height:19px}.today-top-value strong{font-size:17px}.today-top-value small{font-size:11px}}
 @media(max-width:420px){.home-heading{flex-wrap:wrap}.today-top{margin-left:auto}}
+
+/* Personal hamburger order — separate draft editor, touch-friendly arrows */
+.orbit-order-toggle{display:flex;align-items:center;justify-content:center;width:100%;margin-top:10px;padding:9px 12px;border:1px solid var(--line);border-radius:11px;background:var(--page);color:var(--ink);font-weight:650;font-size:13px}
+.orbit-order-toggle[aria-pressed=true]{border-color:var(--tone);background:var(--chip);color:var(--ink)}
+.orbit-order-help{font-size:13px;line-height:1.5;color:var(--sub);margin:2px 0 14px}
+.orbit-order-group{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:0 0 13px;background:var(--card)}
+.orbit-order-group-head,.orbit-order-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;min-height:48px}
+.orbit-order-group-head{background:var(--chip);border-bottom:1px solid var(--line)}
+.orbit-order-group-head h3{margin:0;font-size:13px;letter-spacing:.035em;text-transform:uppercase;color:var(--ink)}
+.orbit-order-row{border-bottom:1px solid var(--line);padding-left:14px}
+.orbit-order-row:last-child{border-bottom:0}
+.orbit-order-row span{font-size:14px;line-height:1.3;min-width:0;color:var(--ink);overflow-wrap:anywhere}
+.orbit-order-arrows{display:flex;gap:5px;flex-shrink:0}
+.orbit-order-arrows button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);touch-action:manipulation}
+.orbit-order-arrows button svg{width:19px;height:19px}
+.orbit-order-arrows button:disabled{opacity:.28}
+.orbit-order-arrows button:focus-visible,.orbit-order-toggle:focus-visible{outline:2px solid var(--tone);outline-offset:2px}
+.orbit-order-actions{position:sticky;bottom:0;display:flex;flex-wrap:wrap;gap:7px;align-items:center;justify-content:flex-end;background:var(--card);padding:10px 0;border-top:1px solid var(--line)}
+.orbit-order-actions button{min-height:42px;font-size:12px}
+.orbit-order-actions .link{margin-right:auto}
+.orbit-order-error{color:var(--ink);font-size:12px;border-left:3px solid #e06363;padding:8px}
+@media(max-width:480px){.orbit-order-group-head,.orbit-order-row{padding-right:8px}.orbit-order-actions{justify-content:flex-end}.orbit-order-actions .link{margin-right:0}.orbit-order-actions button{flex:1 1 auto}}
