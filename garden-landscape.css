@@ -45,3 +45,22 @@
 .garden-unified[data-motion=true] .garden-world-fairy i{animation:orbit-fence-twinkle 3.8s ease-in-out infinite!important;animation-delay:var(--glow-delay,0s)!important}
 @keyframes orbit-fence-twinkle{0%,100%{opacity:calc(var(--garden-light-strength,.85)*.62);box-shadow:0 0 3px 1px #ffe69c,0 0 6px 2px #ffc75c55}50%{opacity:var(--garden-light-strength,.85);box-shadow:0 0 5px 2px #ffedac,0 0 13px 5px #ffc75c80}}
 @media(prefers-reduced-motion:reduce){.garden-unified[data-motion=true] .garden-world-fairy i{animation:none!important}}
+
+/* Clearly visible fence bulbs in daylight and night; full-window garden view. */
+.garden-unified .garden-world-fairy{z-index:8;display:block;visibility:visible}
+.garden-unified .garden-world-fairy i{display:block;visibility:visible;width:clamp(5px,.7cqw,9px);height:clamp(5px,.7cqw,9px);border:1px solid #fff7c9;background:#fff7c9;box-shadow:0 0 4px 2px #ffda79,0 0 13px 4px #ffb851a6;opacity:clamp(.72,var(--garden-light-strength,.85),1)}
+.garden-unified.garden-day .garden-world-fairy i{background:#fff8d6;border:1px solid #eaa531;box-shadow:0 0 3px 2px #fff0a7,0 0 9px 3px #ffd27689}
+.garden-unified[data-motion=true] .garden-world-fairy i{animation:orbit-fence-visible-glow 3.8s ease-in-out infinite!important;animation-delay:var(--glow-delay,0s)!important}
+@keyframes orbit-fence-visible-glow{0%,100%{opacity:clamp(.7,var(--garden-light-strength,.85),1);filter:brightness(.92)}50%{opacity:1;filter:brightness(1.18);box-shadow:0 0 5px 3px #fff1a3,0 0 15px 5px #ffb94ca8}}
+.garden-unified .garden-world-zoom{flex-wrap:wrap;justify-content:flex-end}
+.garden-unified .garden-world-zoom :is(.garden-mode-btn,.garden-lights-btn,.garden-full-btn){padding:6px 10px;min-width:0;white-space:nowrap}
+.garden-unified .garden-world-zoom .garden-full-btn{color:#f3eaff;border-color:#bda1ff8a;background:#44366b}
+.garden-unified .garden-world-zoom .garden-lights-btn[aria-pressed=true]{color:#fff1b2;border-color:#e4c47b99}
+.my-garden .garden-scene.garden-unified.garden-full,.my-garden .garden-scene.garden-unified:fullscreen,body[data-theme="Aurora Glass"] main section.garden-scene.garden-unified.garden-full{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;max-width:none!important;max-height:none!important;min-width:0!important;min-height:0!important;margin:0!important;padding:10px!important;border:0!important;border-radius:0!important;box-sizing:border-box!important;z-index:2147483000;display:flex!important;flex-direction:column!important;overflow:hidden!important;background:#101b2c!important;transform:none!important}
+.garden-unified.garden-full .garden-scene-head,.garden-unified.garden-full .garden-world-toolbar{flex:0 0 auto}
+.garden-unified.garden-full .garden-world-viewport{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;height:auto;max-height:none!important;overflow:auto;background:#10242c;border-radius:9px}
+.garden-unified.garden-full .garden-world{flex-shrink:0;margin:auto}
+.garden-unified.garden-full .garden-world[data-fit=true]{width:min(100%,calc((100vh - 130px)*1.75))!important;width:min(100%,calc((100dvh - 130px)*1.75))!important;min-width:0}
+.garden-unified.garden-full .garden-world-toolbar{gap:5px;padding:4px}
+@media(max-width:720px){.garden-unified .garden-world-zoom{justify-content:flex-start}.garden-unified .garden-world-zoom :is(.garden-mode-btn,.garden-lights-btn,.garden-full-btn){padding:5px 7px;font-size:11px}.garden-unified.garden-full .garden-world[data-fit=true]{width:100%!important}.garden-unified.garden-full .garden-world-toolbar{gap:4px}}
+@media(prefers-reduced-motion:reduce){.garden-unified[data-motion=true] .garden-world-fairy i{animation:none!important}}
