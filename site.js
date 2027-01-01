@@ -383,34 +383,35 @@ lucide-react/dist/esm/lucide-react.mjs:
   const SELECT = "section:not([role=dialog]),article,.today-top-total,.statMetrics>div,.orbit-day-totals>div,.home-metrics>div,.break-summary>div,.metrics>div,.home-countdown-time>div,.syll-subject,.quoteStrip,.pinned-features>button,.home-break-total,.garden-blooms>div";
   const style=document.createElement("style");
   style.textContent = 
-    '[data-orbit-card-size]:not(:fullscreen){box-sizing:border-box!important;max-width:100%!important;min-width:0!important;width:var(--orbit-size-w,auto)!important;height:var(--orbit-size-h,auto)!important;min-height:0!important;overflow:auto!important;align-self:start!important;justify-self:start!important;}'+
-    '[data-orbit-card-size].garden-scene{overflow:hidden!important;}'+
+    '[data-orbit-card-size]:not(:fullscreen){box-sizing:border-box!important;max-width:100%!important;min-width:0!important;width:var(--orbit-size-w,auto)!important;height:var(--orbit-size-h,auto)!important;min-height:0!important;overflow:auto!important;align-self:var(--orbit-size-align,start)!important;justify-self:var(--orbit-size-justify,start)!important;}'+
+    '[data-orbit-card-size][data-orbit-anchor-left]:not(:fullscreen){margin-inline-start:auto!important;}[data-orbit-card-size].garden-scene{overflow:hidden!important;}'+
     '[data-orbit-card-size].hero:not(:fullscreen){align-content:safe center;}'+
-    '[data-orbit-card-edit]{outline:1px dashed var(--tone,#a99afb)!important;outline-offset:-2px;}'+
+    '[data-orbit-card-edit]{outline:1px dashed var(--tone,#a99afb)!important;outline-offset:-2px;}[data-orbit-card-selected]{outline:2px solid var(--tone,#a99afb)!important;}@media(min-width:901px){.insights[data-period=Month][data-orbit-grid-split]{grid-template-columns:minmax(0,var(--orbit-grid-first)) minmax(0,1fr)!important;}}'+
     '#orbit-resize-overlay{position:fixed;inset:0;pointer-events:none;z-index:70;}'+
     '#orbit-resize-overlay[hidden],#orbit-resize-toolbar[hidden]{display:none!important;}'+
-    '.orbit-resize-grip{position:absolute;width:32px;height:32px;display:grid;place-items:center;pointer-events:auto;touch-action:none;cursor:nwse-resize;background:var(--tone,#a99afb);color:#151320;border:2px solid white;border-radius:9px 0 9px 0;box-shadow:0 2px 8px #0005;padding:0;font:bold 20px system-ui;user-select:none;}'+
-    '.orbit-resize-grip[hidden]{display:none!important;}.orbit-resize-grip:focus-visible{outline:3px solid #fff;outline-offset:2px;}'+
+    '.orbit-resize-grip{position:absolute;width:22px;height:22px;display:grid;place-items:center;pointer-events:auto;touch-action:none;background:var(--tone,#a99afb);color:#151320;border:1px solid #fff;border-radius:6px;box-shadow:0 2px 8px #0005;padding:0;font:bold 15px system-ui;user-select:none;opacity:.82;}'+
+    '@media(pointer:coarse){.orbit-resize-grip{width:28px;height:28px;font-size:18px;}}.orbit-resize-grip[data-active]{opacity:1;box-shadow:0 0 0 2px var(--tone,#a99afb),0 2px 8px #0005;}.orbit-resize-grip[hidden]{display:none!important;}.orbit-resize-grip:focus-visible{outline:3px solid #fff;outline-offset:2px;}'+
     '#orbit-resize-toolbar{position:fixed;z-index:71;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px;padding:10px 12px;border:1px solid var(--line,#625b78);background:var(--page,#202030);color:var(--ink,#eee);border-radius:15px;box-shadow:0 6px 28px #0006;font:inherit;}'+
     '#orbit-resize-toolbar button{min-height:38px;padding:7px 12px;border:1px solid var(--line,#777);border-radius:9px;background:var(--card,var(--page,#333));color:inherit;font:inherit;cursor:pointer;}'+
     '#orbit-resize-toolbar button:first-of-type{background:var(--tone,#a99afb);color:#151320;border-color:transparent;font-weight:700;}'+
     '#orbit-resize-toolbar small{font-size:12px;flex-basis:100%;text-align:center;}'+
     'body.orbit-card-editing main.clean-main{padding-bottom:130px!important;}';
   document.head.append(style);
-  let scope="",saved={},draft=null,selected=null,main=null,handles=new Map(),base=new WeakMap(),applied=new Set(),raf=0,drag=null,overlay,toolbar,status,observed=new Set();
+  let scope="",saved={},draft=null,selected=null,main=null,handles=new Map(),base=new WeakMap(),applied=new Set(),splitParents=new Set(),raf=0,drag=null,overlay,toolbar,status,observed=new Set();
   const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
   const device=()=>innerWidth<=720?"mobile":innerWidth<=1050?"tablet":"desktop";
   const read=k=>{try{const x=JSON.parse(localStorage.getItem(k)||"{}");return x&&typeof x==="object"&&!Array.isArray(x)?x:{}}catch{return {}}};
   const path=(el,root)=>{const a=[];while(el&&el!==root){let tag=el.tagName.toLowerCase(),first=el.classList[0]||"", siblings=Array.from(el.parentElement?.children||[]).filter(x=>x.tagName===el.tagName&&(x.classList[0]||"")===first);if(el.id){a.unshift("#"+el.id);break}a.unshift(tag+"."+first+":"+siblings.indexOf(el));el=el.parentElement}return a.join("/")};
   const key=el=>main.dataset.orbitPage+":"+ (el.closest(".insights")?.dataset.period||"")+":"+path(el,main);
-  const clear=el=>{el.removeAttribute("data-orbit-card-size");el.style.removeProperty("--orbit-size-w");el.style.removeProperty("--orbit-size-h");};
-  const apply=(el,val)=>{if(!val||!Number.isFinite(val.w)||!Number.isFinite(val.h)){if(applied.has(el)){clear(el);applied.delete(el)}return}const w=clamp(val.w,10,100)+"%",h=clamp(val.h,54,6000)+"px";if(el.style.getPropertyValue("--orbit-size-w")!==w)el.style.setProperty("--orbit-size-w",w);if(el.style.getPropertyValue("--orbit-size-h")!==h)el.style.setProperty("--orbit-size-h",h);if(!el.hasAttribute("data-orbit-card-size"))el.setAttribute("data-orbit-card-size","");applied.add(el)};
+  const clear=el=>{el.removeAttribute("data-orbit-card-size");el.removeAttribute("data-orbit-anchor-left");for(const p of ["--orbit-size-w","--orbit-size-h","--orbit-size-align","--orbit-size-justify"])el.style.removeProperty(p);};
+  const apply=(el,val)=>{if(!val||!Number.isFinite(val.w)||!Number.isFinite(val.h)){if(applied.has(el)){clear(el);applied.delete(el)}return}const w=clamp(val.w,10,100)+"%",h=clamp(val.h,54,6000)+"px";if(el.style.getPropertyValue("--orbit-size-w")!==w)el.style.setProperty("--orbit-size-w",w);if(el.style.getPropertyValue("--orbit-size-h")!==h)el.style.setProperty("--orbit-size-h",h);if(el.style.getPropertyValue("--orbit-size-align")!==(val.ay==="end"?"end":"start"))el.style.setProperty("--orbit-size-align",val.ay==="end"?"end":"start");if(el.style.getPropertyValue("--orbit-size-justify")!==(val.ax==="end"?"end":"start"))el.style.setProperty("--orbit-size-justify",val.ax==="end"?"end":"start");el.toggleAttribute("data-orbit-anchor-left",val.ax==="end"&&!/grid/.test(getComputedStyle(el.parentElement).display));if(!el.hasAttribute("data-orbit-card-size"))el.setAttribute("data-orbit-card-size","");applied.add(el)};
+  const DIRECTIONS=[["nw",-1,-1,"↖","nwse"],["n",0,-1,"↕","ns"],["ne",1,-1,"↗","nesw"],["w",-1,0,"↔","ew"],["e",1,0,"↔","ew"],["sw",-1,1,"↙","nesw"],["s",0,1,"↕","ns"],["se",1,1,"↘","nwse"]];
   const schedule=()=>{if(!raf)raf=requestAnimationFrame(scan)};
   const ro=typeof ResizeObserver!=="undefined"?new ResizeObserver(schedule):null;
   function attach(){
     overlay=document.createElement("div");overlay.id="orbit-resize-overlay";overlay.hidden=true;
     toolbar=document.createElement("div");toolbar.id="orbit-resize-toolbar";toolbar.hidden=true;toolbar.setAttribute("role","region");toolbar.setAttribute("aria-label","Resize layout controls");
-    status=document.createElement("small");status.textContent="Drag any card’s corner · changes apply to this device";
+    status=document.createElement("small");status.textContent="Drag any edge or corner · changes apply to this device";
     toolbar.append(status);
     for(const [label,fn] of [["Save layout",save],["Cancel",cancel],["Reset selected card",resetSelected]]){const b=document.createElement("button");b.type="button";b.textContent=label;b.onclick=fn;toolbar.append(b)}
     document.body.append(overlay,toolbar);
@@ -420,43 +421,106 @@ lucide-react/dist/esm/lucide-react.mjs:
     document.addEventListener("keydown",e=>{if(e.key==="Escape"&&draft&&!document.querySelector(".menu-shade")&&!document.fullscreenElement){e.preventDefault();cancel()}});
     schedule();
   }
-  function endEdit(){draft=null;drag=null;selected=null;document.body.classList.remove("orbit-card-editing");for(const el of handles.keys())el.removeAttribute("data-orbit-card-edit");for(const h of handles.values())h.remove();handles.clear();for(const el of observed)ro?.unobserve(el);observed.clear();overlay.hidden=toolbar.hidden=true;schedule()}
+  function endEdit(){draft=null;drag=null;selected=null;document.body.classList.remove("orbit-card-editing");for(const el of handles.keys()){el.removeAttribute("data-orbit-card-edit");el.removeAttribute("data-orbit-card-selected")}for(const hs of handles.values())for(const h of hs)h.remove();handles.clear();for(const el of observed)ro?.unobserve(el);observed.clear();overlay.hidden=toolbar.hidden=true;schedule()}
   function save(){if(!draft)return;try{localStorage.setItem(scope,JSON.stringify(draft));saved={...draft};endEdit()}catch{status.textContent="Unable to save on this device. Storage is unavailable."}}
   function cancel(){if(draft)endEdit()}
-  function resetSelected(){if(!draft||!selected){status.textContent="Select a card by touching its resize corner first.";return}delete draft[selected];status.textContent="Selected card restored in preview. Save layout to keep it.";schedule()}
-  function toggle(){if(!main||!scope)return;if(draft){save();return}draft={...saved};status.textContent="Drag any card’s corner · changes apply to this device";document.body.classList.add("orbit-card-editing");schedule()}
-  function makeHandle(el){
-    const h=document.createElement("button");h.type="button";h.className="orbit-resize-grip";h.textContent="↘";h.setAttribute("aria-label","Resize card: "+(el.querySelector("h2,h3,small")?.textContent?.slice(0,55)||el.classList[0]||"panel"));h.title="Drag to resize; arrow keys also work";
-    function measure(){const r=el.getBoundingClientRect(),v=draft[key(el)],parent=el.parentElement;let max=base.get(el)||r.width;if(v?.w)max=Math.max(max,r.width*100/v.w);max=Math.min(max,parent?.clientWidth||max);return {x:r.width,y:r.height,max:Math.max(1,max)}}
-    function resize(m,dx,dy,k){if(!draft)return;const w=clamp(m.x+dx,Math.min(90,m.max),m.max),min=el.classList.contains("hero")?220:el.classList.contains("garden-scene")?250:54;draft[k]={w:Math.round(w/m.max*10000)/100,h:Math.round(clamp(m.y+dy,min,6000))};apply(el,draft[k]);schedule()}
-    h.addEventListener("click",()=>{if(draft){selected=key(el);status.textContent="Card selected · drag corner or reset selected card."}});
-    h.addEventListener("pointerdown",e=>{if(!draft||e.button!==0)return;e.preventDefault();e.stopPropagation();selected=key(el);status.textContent="Card selected · drag corner or reset selected card.";h.setPointerCapture(e.pointerId);drag={el,h,p:e.pointerId,x:e.clientX,y:e.clientY,m:measure(),k:key(el)}});
+  function resetSelected(){if(!draft||!selected){status.textContent="Select a card by touching any resize handle first.";return}delete draft[selected];status.textContent="Selected card restored in preview. Save layout to keep it.";schedule()}
+  function toggle(){if(!main||!scope)return;if(draft){save();return}draft={...saved};status.textContent="Drag any edge or corner · changes apply to this device";document.body.classList.add("orbit-card-editing");schedule()}
+  function splitInfo(el){
+    const p=el.parentElement;
+    if(innerWidth<=900||!p?.matches(".insights[data-period=Month]")||!el.matches(".orbit-stat-calendar,.orbit-premium-summary"))return null;
+    const css=getComputedStyle(p),tracks=css.gridTemplateColumns.split(/\s+/).map(parseFloat);
+    if(tracks.length!==2||!tracks.every(Number.isFinite))return null;
+    const total=tracks[0]+tracks[1];if(total<300)return null;
+    const first=el.matches(".orbit-stat-calendar");
+    return {p,first,total,track:tracks[first?0:1],firstWidth:tracks[0]};
+  }
+  function applySplits(cards,values){
+    const groups=new Map();
+    for(const el of cards){const v=values[key(el)];if(!v||!Number.isFinite(v.split))continue;
+      const p=el.parentElement;
+      if(!p?.matches(".insights[data-period=Month]")||!el.matches(".orbit-stat-calendar,.orbit-premium-summary"))continue;
+      const prev=groups.get(p);if(!prev||(v.stamp||0)>=(prev.stamp||0))groups.set(p,v);
+    }
+    for(const p of splitParents)if(!groups.has(p)){p.removeAttribute("data-orbit-grid-split");p.style.removeProperty("--orbit-grid-first");splitParents.delete(p)}
+    for(const [p,v] of groups){const w=clamp(v.split,22,78)+"%";if(p.style.getPropertyValue("--orbit-grid-first")!==w)p.style.setProperty("--orbit-grid-first",w);p.setAttribute("data-orbit-grid-split","");splitParents.add(p)}
+  }
+  function makeHandle(el,dir){
+    const [name,hx,hy,icon,cursor]=dir,h=document.createElement("button");
+    h.type="button";h.className="orbit-resize-grip";h.textContent=icon;h.style.cursor=cursor+"-resize";
+    h.setAttribute("aria-label","Resize "+name.toUpperCase()+" edge: "+(el.querySelector("h2,h3,small")?.textContent?.slice(0,55)||el.classList[0]||"card"));
+    h.title="Drag "+name.toUpperCase()+" handle to resize; arrow keys also work";
+    function select(){selected=key(el);status.textContent="Card selected · drag any edge or reset selected card.";schedule()}
+    function measure(){
+      const r=el.getBoundingClientRect(),v=draft[key(el)]||{},parent=el.parentElement,split=splitInfo(el);
+      let max=split?.track||base.get(el)||r.width;
+      if(!split&&v.w)max=Math.max(max,r.width*100/v.w);
+      max=Math.min(max,parent?.clientWidth||max);
+      return {x:r.width,y:r.height,max:Math.max(1,max),v,split};
+    }
+    function resize(m,dx,dy,k){
+      if(!draft)return;
+      const min=el.classList.contains("hero")?220:el.classList.contains("garden-scene")?250:54;
+      let max=m.max,w=m.x+(hx?hx*dx:0),v={...m.v,ax:hx?(hx<0?"end":"start"):(m.v.ax||"start"),ay:hy?(hy<0?"end":"start"):(m.v.ay||"start")};
+      // The inner divider of the desktop month layout can borrow room from the opposite column.
+      if(m.split&&hx&&(m.split.first?hx===1:hx===-1)&&w>m.max){
+        const {first,total}=m.split;
+        max=clamp(w,total*.22,total*.78);
+        v.split=Math.round((first?max:total-max)/total*10000)/100;v.stamp=Date.now();
+      }else if(m.split&&hx&&(m.split.first?hx===1:hx===-1)&&m.x>=m.max-3&&w<m.max&&w>=m.split.total*.22){
+        const {first,total}=m.split;
+        max=clamp(w,total*.22,total*.78);
+        v.split=Math.round((first?max:total-max)/total*10000)/100;v.stamp=Date.now();
+      }
+      w=clamp(w,Math.min(90,max),max);
+      v.w=Math.round(w/max*10000)/100;
+      v.h=Math.round(clamp(m.y+(hy?hy*dy:0),min,6000));
+      draft[k]=v;
+      if(Number.isFinite(v.split))applySplits(Array.from(main.querySelectorAll(SELECT)),draft);
+      apply(el,v);schedule();
+    }
+    h.addEventListener("click",()=>{if(draft)select()});
+    h.addEventListener("pointerdown",e=>{if(!draft||e.button!==0)return;e.preventDefault();e.stopPropagation();select();h.setPointerCapture(e.pointerId);drag={el,h,p:e.pointerId,x:e.clientX,y:e.clientY,m:measure(),k:key(el)}});
     h.addEventListener("pointermove",e=>{if(drag?.h===h&&drag.p===e.pointerId)resize(drag.m,e.clientX-drag.x,e.clientY-drag.y,drag.k)});
     for(const ev of ["pointerup","pointercancel","lostpointercapture"])h.addEventListener(ev,()=>{if(drag?.h===h)drag=null});
-    h.addEventListener("keydown",e=>{let d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!d||!draft)return;e.preventDefault();selected=key(el);const step=e.shiftKey?32:8;resize(measure(),d[0]*step,d[1]*step,key(el))});
+    h.addEventListener("keydown",e=>{let d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!d||!draft)return;e.preventDefault();select();const step=e.shiftKey?32:8;resize(measure(),d[0]*step,d[1]*step,key(el))});
     overlay.append(h);return h;
   }
   function scan(){
     raf=0;main=document.querySelector("main.clean-main");
-    if(!main){if(draft)endEdit();scope="";saved={};for(const el of applied)clear(el);applied.clear();return}
+    if(!main){if(draft)endEdit();scope="";saved={};for(const el of applied)clear(el);applied.clear();applySplits([],{});return}
     const next="studyorbit-card-sizes-v1:"+main.dataset.orbitOwner+":"+device();
     if(scope!==next){if(draft)endEdit();for(const el of applied)clear(el);applied.clear();base=new WeakMap();scope=next;saved=read(scope)}
     const values=draft||saved, cards=Array.from(main.querySelectorAll(SELECT)).filter(el=>!el.closest("[role=dialog]")&&!el.closest(".menu-shade"));
     const all=new Set(cards);
     for(const el of applied)if(!all.has(el)){clear(el);applied.delete(el)}
+    applySplits(cards,values);
     const fs=!!document.fullscreenElement||!!document.querySelector(".hero:fullscreen");
     for(const el of cards){if(!el.isConnected)continue;const r=el.getBoundingClientRect();if(!el.hasAttribute("data-orbit-card-size")&&r.width>0)base.set(el,r.width);apply(el,values[key(el)])}
     const visible=!!draft&&!fs&&!document.querySelector(".menu-shade,[aria-modal=true]");
     overlay.hidden=toolbar.hidden=!visible;
     if(!draft)return;
-    for(const [el,h] of handles)if(!all.has(el)){h.remove();el.removeAttribute("data-orbit-card-edit");handles.delete(el);ro?.unobserve(el);observed.delete(el)}
-    const placed=[];
-    for(const el of cards){
-      const r=el.getBoundingClientRect(),show=visible&&r.width>=25&&r.height>=25&&r.right>=24&&r.right<=innerWidth+2&&r.bottom>=24&&r.bottom<=innerHeight-2;
-      let h=handles.get(el);if(!h){h=makeHandle(el);handles.set(el,h);ro?.observe(el);observed.add(el)}
-      if(visible)el.setAttribute("data-orbit-card-edit","");else el.removeAttribute("data-orbit-card-edit");
-      h.hidden=!show&&drag?.h!==h;
-      if(!h.hidden){let x=clamp(r.right-30,0,innerWidth-32),y=clamp(r.bottom-30,0,innerHeight-32);while(placed.some(p=>Math.abs(p[0]-x)<28&&Math.abs(p[1]-y)<28)&&y-33>=Math.max(0,r.top))y-=33;placed.push([x,y]);h.style.left=x+"px";h.style.top=y+"px"}
+    for(const [el,hs] of handles)if(!all.has(el)){for(const h of hs)h.remove();el.removeAttribute("data-orbit-card-edit");el.removeAttribute("data-orbit-card-selected");handles.delete(el);ro?.unobserve(el);observed.delete(el)}
+    const placed=[],size=matchMedia("(pointer:coarse)").matches?28:22;
+    // Selected card gets priority when a nested card shares an edge.
+    const order=cards.slice().sort((a,b)=>Number(key(b)===selected)-Number(key(a)===selected));
+    for(const el of order){
+      const r=el.getBoundingClientRect(),isSelected=key(el)===selected;
+      let hs=handles.get(el);if(!hs){hs=DIRECTIONS.map(dir=>makeHandle(el,dir));handles.set(el,hs);ro?.observe(el);observed.add(el)}
+      el.toggleAttribute("data-orbit-card-edit",visible);el.toggleAttribute("data-orbit-card-selected",visible&&isSelected);
+      const clip={l:0,t:0,r:innerWidth,b:innerHeight};
+      for(let p=el.parentElement;p&&p!==main;p=p.parentElement){const c=getComputedStyle(p),b=p.getBoundingClientRect();if(/hidden|auto|scroll|clip/.test(c.overflowX)){clip.l=Math.max(clip.l,b.left);clip.r=Math.min(clip.r,b.right)}if(/hidden|auto|scroll|clip/.test(c.overflowY)){clip.t=Math.max(clip.t,b.top);clip.b=Math.min(clip.b,b.bottom)}}
+      for(let i=0;i<hs.length;i++){
+        const h=hs[i],[,hx,hy]=DIRECTIONS[i];
+        const cx=hx<0?r.left+size/2:hx>0?r.right-size/2:(r.left+r.right)/2;
+        const cy=hy<0?r.top+size/2:hy>0?r.bottom-size/2:(r.top+r.bottom)/2;
+        const x=cx-size/2,y=cy-size/2;
+        const fits=visible&&r.width>=size&&r.height>=size&&cx>=clip.l&&cx<=clip.r&&cy>=clip.t&&cy<=clip.b;
+        const overlap=placed.some(p=>Math.abs(p[0]-x)<size*.8&&Math.abs(p[1]-y)<size*.8);
+        h.hidden=!(fits&&!overlap)&&drag?.h!==h;
+        h.toggleAttribute("data-active",isSelected);
+        if(!h.hidden){placed.push([x,y]);h.style.left=clamp(x,0,innerWidth-size)+"px";h.style.top=clamp(y,0,innerHeight-size)+"px"}
+      }
     }
   }
   window.studyOrbitResize={toggle,active:()=>!!draft};
