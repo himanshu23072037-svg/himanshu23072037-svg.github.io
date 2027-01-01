@@ -38,3 +38,10 @@
 .garden-unified.garden-night:not([data-light-tier="3"]) .garden-bed .garden-plant:after{display:none}
 @media(prefers-reduced-motion:reduce){.garden-unified[data-motion=true] .garden-world .garden-character{animation:none!important;left:46%;top:calc(var(--garden-base-height)*.65);bottom:auto;transform:translate(-50%,-88%)!important}}
 @media(max-width:720px){.garden-unified .garden-world{--garden-base-height:clamp(270px,calc(56.25cqw + var(--garden-land-growth,0px)),900px)}.garden-unified .garden-bed .garden-plant-name{font-size:7px;padding:1px 3px}.garden-unified .garden-bed .garden-empty{top:30%;padding:8px}.garden-unified .garden-world-viewport{max-height:74vh}}
+
+/* Tiny ambient fence fairy lights: present from the start, independent of reward lanterns. */
+.garden-unified .garden-world-fairy{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}
+.garden-unified .garden-world-fairy i{position:absolute;width:clamp(2.5px,.47cqw,6px);height:clamp(2.5px,.47cqw,6px);border-radius:50%;background:#fff5c4;box-shadow:0 0 3px 1px #ffe69c,0 0 9px 3px #ffc75c85,0 0 17px 4px #ffb34430;transform:translate(-50%,-50%);opacity:var(--garden-light-strength,.85)}
+.garden-unified[data-motion=true] .garden-world-fairy i{animation:orbit-fence-twinkle 3.8s ease-in-out infinite!important;animation-delay:var(--glow-delay,0s)!important}
+@keyframes orbit-fence-twinkle{0%,100%{opacity:calc(var(--garden-light-strength,.85)*.62);box-shadow:0 0 3px 1px #ffe69c,0 0 6px 2px #ffc75c55}50%{opacity:var(--garden-light-strength,.85);box-shadow:0 0 5px 2px #ffedac,0 0 13px 5px #ffc75c80}}
+@media(prefers-reduced-motion:reduce){.garden-unified[data-motion=true] .garden-world-fairy i{animation:none!important}}
