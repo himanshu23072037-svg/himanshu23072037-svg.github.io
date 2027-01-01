@@ -64,3 +64,13 @@
 .garden-unified.garden-full .garden-world-toolbar{gap:5px;padding:4px}
 @media(max-width:720px){.garden-unified .garden-world-zoom{justify-content:flex-start}.garden-unified .garden-world-zoom :is(.garden-mode-btn,.garden-lights-btn,.garden-full-btn){padding:5px 7px;font-size:11px}.garden-unified.garden-full .garden-world[data-fit=true]{width:100%!important}.garden-unified.garden-full .garden-world-toolbar{gap:4px}}
 @media(prefers-reduced-motion:reduce){.garden-unified[data-motion=true] .garden-world-fairy i{animation:none!important}}
+
+/* Immersive garden fullscreen: scene only, with one compact exit control. */
+.my-garden .garden-scene.garden-unified.garden-full,.my-garden .garden-scene.garden-unified:fullscreen,body[data-theme="Aurora Glass"] main section.garden-scene.garden-unified.garden-full{padding:0!important;background:#0b171c!important}
+.garden-unified.garden-full :is(.garden-scene-head,.garden-world-toolbar,.garden-unlock-toast,.garden-plant-name,.garden-empty){display:none!important}
+.garden-unified.garden-full .garden-world-viewport{width:100%;border:0!important;border-radius:0!important;background:#0b171c;max-width:none!important}
+.garden-unified.garden-full .garden-world{border-radius:0!important}
+.garden-unified.garden-full .garden-world[data-fit=true]{width:min(100%,calc(100vh*1.7778))!important;width:min(100%,calc(100dvh*1.7778))!important;min-width:0!important}
+.garden-unified.garden-full .garden-exit-only{position:absolute!important;z-index:2147483001;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));width:42px;height:42px;display:grid;place-items:center;border:1px solid #eef3f777;border-radius:12px;background:#101c29b8;color:#fff;font:24px system-ui;cursor:pointer;backdrop-filter:blur(7px);box-shadow:0 3px 14px #07101970}
+.garden-unified.garden-full .garden-exit-only:hover,.garden-unified.garden-full .garden-exit-only:focus-visible{background:#263c50;color:#fff;outline:2px solid #dce9ff;outline-offset:2px}
+@media(max-width:720px){.garden-unified.garden-full .garden-world[data-fit=true]{width:100%!important}.garden-unified.garden-full .garden-exit-only{width:38px;height:38px;font-size:20px}}
