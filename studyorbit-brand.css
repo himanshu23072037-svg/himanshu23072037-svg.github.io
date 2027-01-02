@@ -105,3 +105,12 @@ body .clean-header strong img{object-fit:contain;border-radius:0;flex-shrink:0}
 body .clean-header strong,body .nova-brand-title{font-family:"Nova Handwriting","Segoe Script",cursive;font-weight:700;letter-spacing:0;color:#fff;text-shadow:0 1px 2px #16152a}
 body .clean-header strong{font-size:32px}body .clean-header strong img{width:34px;height:34px;border-radius:8px;object-fit:contain}body .nova-brand-title{font-size:42px}
 @media(max-width:600px){body .clean-header strong{font-size:25px}body .clean-header strong img{width:28px;height:28px}}
+
+/* Larger, legible StudyNova wordmark and mascot without moving header controls. */
+body .clean-header strong{display:inline-flex;align-items:center;gap:9px;font-size:48px;line-height:1;white-space:nowrap}
+body .clean-header strong img{width:58px;height:58px;max-width:none;max-height:none;border-radius:10px;object-fit:contain;flex:0 0 58px}
+body .clean-header .wrap{min-height:74px}
+body .nova-brand-title{font-size:58px;line-height:1.1}
+body main:has(.nova-brand-title) section>img{width:96px;height:96px;object-fit:contain;border-radius:15px}
+@media(max-width:600px){body .clean-header strong{font-size:35px;gap:5px}body .clean-header strong img{width:42px;height:42px;flex-basis:42px;border-radius:7px}body .clean-header .wrap{min-height:66px}}
+@media(max-width:370px){body .clean-header strong{font-size:30px}body .clean-header strong img{width:36px;height:36px;flex-basis:36px}}
