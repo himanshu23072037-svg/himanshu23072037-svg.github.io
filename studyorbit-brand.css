@@ -100,3 +100,8 @@ body,body:is([data-theme="Aurora Glass"],[data-scenic=true]){font-family:"StudyO
 body :is(button,input,select,textarea){font-family:inherit}
 body .clean-header strong{font-weight:700;letter-spacing:-.045em}
 body .clean-header strong img{object-fit:contain;border-radius:0;flex-shrink:0}
+
+@font-face{font-family:"Nova Handwriting";src:url("./studynova-brand.woff") format("woff");font-weight:700;font-style:normal;font-display:swap}
+body .clean-header strong,body .nova-brand-title{font-family:"Nova Handwriting","Segoe Script",cursive;font-weight:700;letter-spacing:0;color:#fff;text-shadow:0 1px 2px #16152a}
+body .clean-header strong{font-size:32px}body .clean-header strong img{width:34px;height:34px;border-radius:8px;object-fit:contain}body .nova-brand-title{font-size:42px}
+@media(max-width:600px){body .clean-header strong{font-size:25px}body .clean-header strong img{width:28px;height:28px}}
