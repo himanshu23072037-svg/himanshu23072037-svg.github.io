@@ -609,3 +609,53 @@ body .nova-mini-seek{width:100%}
 @media(prefers-reduced-motion:reduce){.nova-hero-art[data-playing=true] .nova-record,.nova-hero-art[data-playing=true] .nova-ambient-wave i{animation:none}}
 
 body .nova-local-file[hidden]{display:none!important}
+
+/* Three-column Studio layout: one library, one player, one queue. */
+body .nova-music-page.nova-studio{grid-template-columns:minmax(190px,.8fr) minmax(285px,1.25fr) minmax(250px,1.15fr);grid-template-areas:"tools tools tools" "library player queue" "notice notice notice";gap:14px;align-items:start}
+body .nova-studio[data-playlists=false]{grid-template-columns:minmax(280px,1.2fr) minmax(250px,1fr);grid-template-areas:"tools tools" "player queue" "notice notice"}
+body .nova-studio[data-queue=false]{grid-template-columns:minmax(190px,.65fr) minmax(280px,1.6fr);grid-template-areas:"tools tools" "library player" "notice notice"}
+body .nova-studio[data-playlists=false][data-queue=false]{grid-template-columns:minmax(0,1fr);grid-template-areas:"tools" "player" "notice"}
+body .nova-studio .nova-music-toolbar{grid-area:tools;display:flex;align-items:center;gap:10px}
+body .nova-studio .nova-music-custom{order:1}
+body .nova-studio .nova-upload{order:2;position:relative;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;gap:5px;min-height:38px;padding:8px 15px;border-radius:10px;border:1px solid color-mix(in srgb,var(--tone) 70%,transparent);color:var(--ink);background:linear-gradient(145deg,color-mix(in srgb,var(--tone) 35%,var(--card)),var(--card));font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden}
+body .nova-studio .nova-upload input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;margin:0;padding:0}
+body .nova-studio .nova-upload:focus-within{outline:2px solid var(--tone);outline-offset:2px}
+body .nova-studio .nova-upload[data-busy=true]{opacity:.65;cursor:wait}
+body .nova-studio .nova-hero-player{grid-area:player;display:flex;flex-direction:column;align-items:center;gap:13px;background:transparent;border:0;box-shadow:none;backdrop-filter:none;padding:8px 6px;min-width:0}
+body .nova-studio .nova-hero-art{width:min(100%,400px);min-height:0;height:auto;aspect-ratio:1;border-radius:16px;background-size:cover;box-shadow:0 16px 40px #0907144d,inset 0 0 0 1px #ffffff22}
+body .nova-studio .nova-hero-controls{width:100%;max-width:520px;text-align:center;gap:9px;padding:2px 4px}
+body .nova-studio .nova-player-top{justify-content:center}
+body .nova-studio .nova-music-title{text-align:center;gap:3px}
+body .nova-studio .nova-music-title strong{font-family:Georgia,serif;font-size:clamp(21px,2.2vw,32px);overflow-wrap:anywhere}
+body .nova-studio .nova-music-transport{justify-content:center;gap:clamp(5px,1vw,13px);margin:2px 0}
+body .nova-studio .nova-music-transport .nova-music-play{width:62px;height:62px;border-radius:50%;background:linear-gradient(145deg,color-mix(in srgb,var(--tone) 92%,white 8%),color-mix(in srgb,var(--tone) 45%,#272041));color:var(--page);box-shadow:0 0 20px color-mix(in srgb,var(--tone) 45%,transparent),inset 0 0 10px #ffffff44}
+body .nova-studio .nova-dreamy-controls{border:1px solid var(--line);border-radius:12px;padding:10px;background:color-mix(in srgb,var(--card) var(--nova-glass),transparent);justify-content:center;gap:9px}
+body .nova-studio .nova-music-note{text-align:center}
+body .nova-studio .nova-gallery{grid-area:library;align-self:stretch;padding:15px;gap:13px}
+body .nova-studio .nova-queue{undefinedalign-self:stretch;padding:15px;gap:13px}
+body .nova-studio .nova-playlist-gallery{display:grid;grid-auto-flow:row;grid-auto-columns:auto;gap:6px;overflow:visible;padding:0}
+body .nova-studio .nova-gallery-card{display:grid;grid-template-columns:46px minmax(0,1fr) auto;align-items:center;gap:9px;padding:8px;width:100%;border-radius:10px;text-align:left}
+body .nova-studio .nova-gallery-cover{width:46px;height:46px;aspect-ratio:1;border-radius:7px}
+.nova-library-text{display:grid;gap:4px;min-width:0}
+.nova-library-arrow{color:var(--sub);font-size:22px}
+body .nova-studio .nova-new-playlist{background:linear-gradient(145deg,color-mix(in srgb,var(--tone) 26%,var(--card)),var(--card));border-color:color-mix(in srgb,var(--tone) 40%,var(--line));padding:11px}
+body .nova-studio .nova-music-listhead h2{font-size:16px;letter-spacing:0}
+body .nova-studio .nova-music-listhead h2 small{font-size:13px;font-weight:500}
+body .nova-studio .nova-music-list{max-height:min(610px,66vh);overflow:auto;gap:4px}
+body .nova-studio .nova-music-track{padding:4px;border-radius:10px;min-height:57px}
+body .nova-studio .nova-music-track>button:first-child{padding:4px;gap:7px}
+body .nova-studio .nova-track-name{display:grid;gap:4px;min-width:0;overflow:hidden}
+body .nova-studio .nova-track-name strong{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body .nova-studio .nova-track-name small{font-size:11px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body .nova-studio .nova-track-duration{font-size:11px;white-space:nowrap;flex-shrink:0;color:var(--sub)}
+body .nova-studio .nova-track-menu-button{background:transparent;border:0;color:var(--sub);padding:4px;min-width:27px}
+.nova-track-menu{padding:9px;display:grid;gap:7px;background:var(--card);border:1px solid var(--line);border-radius:10px;margin:3px 4px 9px}
+.nova-track-menu label{display:grid;gap:4px;font-size:12px}
+.nova-track-menu select{min-width:0;width:100%;font-size:12px}
+.nova-track-menu button{font-size:12px}
+body .nova-studio .nova-music-message{grid-area:notice;grid-column:1/-1}
+@media(max-width:1050px){body .nova-studio.nova-music-page{grid-template-columns:minmax(160px,.72fr) minmax(230px,1.1fr) minmax(220px,1fr);gap:10px}body .nova-studio .nova-gallery,body .nova-studio .nova-queue{padding:10px}body .nova-studio .nova-gallery-card{grid-template-columns:36px minmax(0,1fr) auto;gap:6px}body .nova-studio .nova-gallery-cover{width:36px;height:36px}}
+@media(max-width:800px){body .nova-music-page.nova-studio,body .nova-studio[data-playlists=false],body .nova-studio[data-queue=false],body .nova-studio[data-playlists=false][data-queue=false]{display:flex;flex-direction:column;align-items:stretch;gap:12px}body .nova-studio .nova-hero-player{order:1}body .nova-studio .nova-gallery{order:2}body .nova-studio .nova-queue{order:3}body .nova-studio .nova-music-message{order:4}body .nova-studio .nova-hero-art{width:min(80vw,350px)}body .nova-studio .nova-music-toolbar{align-items:start}body .nova-studio .nova-music-list{max-height:450px}}
+
+body .nova-studio.nova-dreamy[data-playlists=false] .nova-queue{grid-area:queue}
+body .nova-studio.nova-dreamy[data-queue=false] .nova-gallery{grid-area:library}
