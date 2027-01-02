@@ -144,42 +144,42 @@ body .hero[data-light-wall] .timer-mode-detail{color:var(--timer-accent);text-sh
 /* Aurora Glass — appearance only. All session and calendar values remain live. */
 body[data-accent="Aurora Violet"],[data-swatch="Aurora Violet"]{--lightAccent:#6840b5;--darkAccent:#d4a0ff}
 body[data-accent="Aurora Emerald"],[data-swatch="Aurora Emerald"]{--lightAccent:#24613b;--darkAccent:#a0f8af}
-body[data-theme="Aurora Glass"]{
+body:is([data-theme="Aurora Glass"],[data-scenic=true]){
  --page:#11141e;--card:#191c2e;--ink:#f4f0fa;--sub:#c7c7d8;--line:#403950;--deep:#10121c;
  --study-tint:#9676fc;--break-tint:#a0f8af;
  color-scheme:dark;
  background:linear-gradient(180deg,#141323ef 0%,#0e221edf 37%,#11141ef4 100%),url('./dusk.svg') center bottom/cover fixed;
  min-height:100dvh;font-family:Inter,"Segoe UI",Arial,sans-serif;
 }
-body[data-theme="Aurora Glass"] header{background:#151725e8;border-color:#51425e;backdrop-filter:blur(12px)}
-body[data-theme="Aurora Glass"] main{width:min(1320px,94%);}
-body[data-theme="Aurora Glass"] main section:not(.hero),body[data-theme="Aurora Glass"] .menu-grid-drawer,body[data-theme="Aurora Glass"] .veil section{
+body:is([data-theme="Aurora Glass"],[data-scenic=true]) header{background:#151725e8;border-color:#51425e;backdrop-filter:blur(12px)}
+body:is([data-theme="Aurora Glass"],[data-scenic=true]) main{width:min(1320px,94%);}
+body:is([data-theme="Aurora Glass"],[data-scenic=true]) main section:not(.hero),body:is([data-theme="Aurora Glass"],[data-scenic=true]) .menu-grid-drawer,body:is([data-theme="Aurora Glass"],[data-scenic=true]) .veil section{
  background:linear-gradient(145deg,#1e2032f5,#151b29f2);border-color:#403950;border-radius:19px;box-shadow:0 8px 26px #070a153e,inset 0 1px 0 #ffffff08;
 }
-body[data-theme="Aurora Glass"] .hero{border-color:#6b567e;border-radius:24px;box-shadow:0 14px 38px #090b1670,inset 0 1px 0 #ffffff12;min-height:330px}
-body[data-theme="Aurora Glass"] .hero:fullscreen{border-radius:0;min-height:0}
-body[data-theme="Aurora Glass"] .hero .digits{font-weight:650;letter-spacing:-.055em}
-body[data-theme="Aurora Glass"] .feature-tile,body[data-theme="Aurora Glass"] .statMetrics>div{background:linear-gradient(145deg,#2a2440,#1b2432);border:1px solid var(--line)}
-body[data-theme="Aurora Glass"] .feature-tile[data-active=true]{border-color:var(--tone);background:var(--chip)}
-body[data-theme="Aurora Glass"] :is(h1,h2,h3){letter-spacing:-.025em}
-body[data-theme="Aurora Glass"] button:focus-visible{outline:2px solid var(--tone);outline-offset:2px}
-body[data-theme="Aurora Glass"] .insights[data-period=Month]{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);align-items:start;gap:16px}
-body[data-theme="Aurora Glass"] .insights[data-period=Month]>.orbit-day-detail,body[data-theme="Aurora Glass"] .insights[data-period=Month]>.statSplit{grid-column:1/-1}
-body[data-theme="Aurora Glass"] .statMetrics{gap:8px;grid-template-columns:repeat(2,minmax(0,1fr));margin:16px 0 8px}
-body[data-theme="Aurora Glass"] .statMetrics strong{color:var(--tone)}
-body[data-theme="Aurora Glass"] .studyCalendar{gap:7px;margin:18px 0 14px}
-body[data-theme="Aurora Glass"] .studyCalendar button.studyCell{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;min-height:72px;padding:9px;border-radius:9px;background:var(--cell-bg,var(--level));color:var(--cell-ink,#f4f0fa);border:1px solid color-mix(in srgb,var(--level) 38%,transparent)}
-body[data-theme="Aurora Glass"] .studyCalendar button.studyCell b{margin:0;font-size:15px}
-body[data-theme="Aurora Glass"] .studyCalendar button.studyCell span{font-variant-numeric:tabular-nums;font-size:12px}
-body[data-theme="Aurora Glass"] .studyCalendar button.studyCell.future{background:#171b2790;border:1px dashed #4a4b5d;color:var(--sub)}
-body[data-theme="Aurora Glass"] .studyCalendar button.studyCell.selected{outline:2px solid var(--tone);outline-offset:2px;box-shadow:0 0 0 3px #191c2e}
-body[data-theme="Aurora Glass"] .insights [data-level="0"],body[data-theme="Aurora Glass"] .insights [data-hours="0"]{--level:#cfe0fb;--levelInk:#182235;--cell-bg:#292c40}
-body[data-theme="Aurora Glass"] .insights [data-level="1"],body[data-theme="Aurora Glass"] .insights [data-hours="1"]{--level:#eabef4;--levelInk:#35213c;--cell-bg:#65466f}
-body[data-theme="Aurora Glass"] .insights [data-level="2"],body[data-theme="Aurora Glass"] .insights [data-hours="2"]{--level:#ebe481;--levelInk:#292700;--cell-bg:#62632f}
-body[data-theme="Aurora Glass"] .insights [data-level="3"],body[data-theme="Aurora Glass"] .insights [data-hours="3"]{--level:#8c9dfc;--levelInk:#172042;--cell-bg:#51477e}
-body[data-theme="Aurora Glass"] .insights [data-level="4"],body[data-theme="Aurora Glass"] .insights [data-hours="4"]{--level:#7cd2e7;--levelInk:#103744;--cell-bg:#305b72}
-body[data-theme="Aurora Glass"] .insights [data-level="5"],body[data-theme="Aurora Glass"] .insights [data-hours="5"]{--level:#ee88ed;--levelInk:#421440;--cell-bg:#784176}
-body[data-theme="Aurora Glass"] .insights [data-level="6"],body[data-theme="Aurora Glass"] .insights [data-hours="6"]{--level:#5eee4d;--levelInk:#123d12;--cell-bg:#296a36}
+body:is([data-theme="Aurora Glass"],[data-scenic=true]) .hero{border-color:#6b567e;border-radius:24px;box-shadow:0 14px 38px #090b1670,inset 0 1px 0 #ffffff12;min-height:330px}
+body:is([data-theme="Aurora Glass"],[data-scenic=true]) .hero:fullscreen{border-radius:0;min-height:0}
+body:is([data-theme="Aurora Glass"],[data-scenic=true]) .hero .digits{font-weight:650;letter-spacing:-.055em}
+body:is([data-theme="Aurora Glass"],[data-scenic=true]) .feature-tile,body:is([data-theme="Aurora Glass"],[data-scenic=true]) .statMetrics>div{background:linear-gradient(145deg,#2a2440,#1b2432);border:1px solid var(--line)}
+body:is([data-theme="Aurora Glass"],[data-scenic=true]) .feature-tile[data-active=true]{border-color:var(--tone);background:var(--chip)}
+body:is([data-theme="Aurora Glass"],[data-scenic=true]) :is(h1,h2,h3){letter-spacing:-.025em}
+body:is([data-theme="Aurora Glass"],[data-scenic=true]) button:focus-visible{outline:2px solid var(--tone);outline-offset:2px}
+body:is([data-theme="Aurora Glass"],[data-scenic=true]) .insights[data-period=Month]{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);align-items:start;gap:16px}
+body:is([data-theme="Aurora Glass"],[data-scenic=true]) .insights[data-period=Month]>.orbit-day-detail,body:is([data-theme="Aurora Glass"],[data-scenic=true]) .insights[data-period=Month]>.statSplit{grid-column:1/-1}
+body:is([data-theme="Aurora Glass"],[data-scenic=true]) .statMetrics{gap:8px;grid-template-columns:repeat(2,minmax(0,1fr));margin:16px 0 8px}
+body:is([data-theme="Aurora Glass"],[data-scenic=true]) .statMetrics strong{color:var(--tone)}
+body:is([data-theme="Aurora Glass"],[data-scenic=true]) .studyCalendar{gap:7px;margin:18px 0 14px}
+body:is([data-theme="Aurora Glass"],[data-scenic=true]) .studyCalendar button.studyCell{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;min-height:72px;padding:9px;border-radius:9px;background:var(--cell-bg,var(--level));color:var(--cell-ink,#f4f0fa);border:1px solid color-mix(in srgb,var(--level) 38%,transparent)}
+body:is([data-theme="Aurora Glass"],[data-scenic=true]) .studyCalendar button.studyCell b{margin:0;font-size:15px}
+body:is([data-theme="Aurora Glass"],[data-scenic=true]) .studyCalendar button.studyCell span{font-variant-numeric:tabular-nums;font-size:12px}
+body:is([data-theme="Aurora Glass"],[data-scenic=true]) .studyCalendar button.studyCell.future{background:#171b2790;border:1px dashed #4a4b5d;color:var(--sub)}
+body:is([data-theme="Aurora Glass"],[data-scenic=true]) .studyCalendar button.studyCell.selected{outline:2px solid var(--tone);outline-offset:2px;box-shadow:0 0 0 3px #191c2e}
+body:is([data-theme="Aurora Glass"],[data-scenic=true]) .insights [data-level="0"],body:is([data-theme="Aurora Glass"],[data-scenic=true]) .insights [data-hours="0"]{--level:#cfe0fb;--levelInk:#182235;--cell-bg:#292c40}
+body:is([data-theme="Aurora Glass"],[data-scenic=true]) .insights [data-level="1"],body:is([data-theme="Aurora Glass"],[data-scenic=true]) .insights [data-hours="1"]{--level:#eabef4;--levelInk:#35213c;--cell-bg:#65466f}
+body:is([data-theme="Aurora Glass"],[data-scenic=true]) .insights [data-level="2"],body:is([data-theme="Aurora Glass"],[data-scenic=true]) .insights [data-hours="2"]{--level:#ebe481;--levelInk:#292700;--cell-bg:#62632f}
+body:is([data-theme="Aurora Glass"],[data-scenic=true]) .insights [data-level="3"],body:is([data-theme="Aurora Glass"],[data-scenic=true]) .insights [data-hours="3"]{--level:#8c9dfc;--levelInk:#172042;--cell-bg:#51477e}
+body:is([data-theme="Aurora Glass"],[data-scenic=true]) .insights [data-level="4"],body:is([data-theme="Aurora Glass"],[data-scenic=true]) .insights [data-hours="4"]{--level:#7cd2e7;--levelInk:#103744;--cell-bg:#305b72}
+body:is([data-theme="Aurora Glass"],[data-scenic=true]) .insights [data-level="5"],body:is([data-theme="Aurora Glass"],[data-scenic=true]) .insights [data-hours="5"]{--level:#ee88ed;--levelInk:#421440;--cell-bg:#784176}
+body:is([data-theme="Aurora Glass"],[data-scenic=true]) .insights [data-level="6"],body:is([data-theme="Aurora Glass"],[data-scenic=true]) .insights [data-hours="6"]{--level:#5eee4d;--levelInk:#123d12;--cell-bg:#296a36}
 .orbit-premium-summary{display:grid;gap:12px;min-width:0}
 .orbit-day-arrows{display:flex;gap:8px}
 .orbit-day-arrows button{width:44px;height:40px;font-size:25px;border:1px solid var(--line);background:var(--page)}
@@ -194,63 +194,63 @@ body[data-theme="Aurora Glass"] .insights [data-level="6"],body[data-theme="Auro
 .orbit-time-track span[data-kind=break]{background:var(--break-tint,#5a9f75)}
 .orbit-time-labels{display:flex;justify-content:space-between;gap:2px;margin-top:5px}
 .orbit-time-labels small{font-size:11px;white-space:nowrap}
-body[data-theme="Aurora Glass"] .orbit-day-totals{grid-template-columns:1fr}
-body[data-theme="Aurora Glass"] .orbit-day-totals>div{background:linear-gradient(110deg,#29213e,#1a2230);border-color:#55456e}
-body[data-theme="Aurora Glass"] .orbit-day-totals>div:nth-child(2){background:linear-gradient(110deg,#19392e,#192b29);border-color:#3c6a50}
-body[data-theme="Aurora Glass"] .orbit-day-totals>div:nth-child(2) :is(strong,svg){color:var(--break-tint)}
-body[data-theme="Aurora Glass"] .orbit-day-event{margin-bottom:6px;border:1px solid #55446e;border-radius:11px;padding:12px;background:linear-gradient(100deg,#2a2342,#202238)}
-body[data-theme="Aurora Glass"] .orbit-day-event[data-kind=break]{border-color:#3b6b50;background:linear-gradient(100deg,#203b31,#182b28)}
-body[data-theme="Aurora Glass"] .orbit-day-event[data-kind=break] :is(.orbit-day-duration,.orbit-day-event-info strong){color:var(--break-tint)}
-body[data-theme="Aurora Glass"] .orbit-day-event[data-kind=study] .orbit-day-duration{color:#d4a0ff}
+body:is([data-theme="Aurora Glass"],[data-scenic=true]) .orbit-day-totals{grid-template-columns:1fr}
+body:is([data-theme="Aurora Glass"],[data-scenic=true]) .orbit-day-totals>div{background:linear-gradient(110deg,#29213e,#1a2230);border-color:#55456e}
+body:is([data-theme="Aurora Glass"],[data-scenic=true]) .orbit-day-totals>div:nth-child(2){background:linear-gradient(110deg,#19392e,#192b29);border-color:#3c6a50}
+body:is([data-theme="Aurora Glass"],[data-scenic=true]) .orbit-day-totals>div:nth-child(2) :is(strong,svg){color:var(--break-tint)}
+body:is([data-theme="Aurora Glass"],[data-scenic=true]) .orbit-day-event{margin-bottom:6px;border:1px solid #55446e;border-radius:11px;padding:12px;background:linear-gradient(100deg,#2a2342,#202238)}
+body:is([data-theme="Aurora Glass"],[data-scenic=true]) .orbit-day-event[data-kind=break]{border-color:#3b6b50;background:linear-gradient(100deg,#203b31,#182b28)}
+body:is([data-theme="Aurora Glass"],[data-scenic=true]) .orbit-day-event[data-kind=break] :is(.orbit-day-duration,.orbit-day-event-info strong){color:var(--break-tint)}
+body:is([data-theme="Aurora Glass"],[data-scenic=true]) .orbit-day-event[data-kind=study] .orbit-day-duration{color:#d4a0ff}
 .aurora-preset{background:linear-gradient(120deg,#2d2244,#22382e);border-color:#70578f;color:#f4f0fa}
 .aurora-preset :is(strong,small){color:#f4f0fa}
 .aurora-preset .link{color:#d4a0ff}
-@media(max-width:900px){body[data-theme="Aurora Glass"] .insights[data-period=Month]{grid-template-columns:minmax(0,1fr)}body[data-theme="Aurora Glass"] .orbit-day-totals{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:700px){body[data-theme="Aurora Glass"]{background-attachment:scroll}body[data-theme="Aurora Glass"] nav{background:#191b2bed;border-top:1px solid #51425e;backdrop-filter:blur(12px)}body[data-theme="Aurora Glass"] .hero{min-height:260px}body[data-theme="Aurora Glass"] .hero:fullscreen{min-height:0}body[data-theme="Aurora Glass"] main{width:94%}}
-@media(max-width:480px){body[data-theme="Aurora Glass"] .studyCalendar{gap:4px}body[data-theme="Aurora Glass"] .studyCalendar button.studyCell{min-height:57px;padding:5px 3px}body[data-theme="Aurora Glass"] .studyCalendar button.studyCell b{font-size:12px}body[data-theme="Aurora Glass"] .studyCalendar button.studyCell span{font-size:10px}body[data-theme="Aurora Glass"] .insights[data-period=Month]{gap:10px}.orbit-time-labels small{font-size:9px}.orbit-time-labels small:nth-child(even){display:none}}
-@media(prefers-reduced-motion:reduce){body[data-theme="Aurora Glass"] *{scroll-behavior:auto!important;transition:none!important;animation-duration:.01ms!important}}
+@media(max-width:900px){body:is([data-theme="Aurora Glass"],[data-scenic=true]) .insights[data-period=Month]{grid-template-columns:minmax(0,1fr)}body:is([data-theme="Aurora Glass"],[data-scenic=true]) .orbit-day-totals{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){body:is([data-theme="Aurora Glass"],[data-scenic=true]){background-attachment:scroll}body:is([data-theme="Aurora Glass"],[data-scenic=true]) nav{background:#191b2bed;border-top:1px solid #51425e;backdrop-filter:blur(12px)}body:is([data-theme="Aurora Glass"],[data-scenic=true]) .hero{min-height:260px}body:is([data-theme="Aurora Glass"],[data-scenic=true]) .hero:fullscreen{min-height:0}body:is([data-theme="Aurora Glass"],[data-scenic=true]) main{width:94%}}
+@media(max-width:480px){body:is([data-theme="Aurora Glass"],[data-scenic=true]) .studyCalendar{gap:4px}body:is([data-theme="Aurora Glass"],[data-scenic=true]) .studyCalendar button.studyCell{min-height:57px;padding:5px 3px}body:is([data-theme="Aurora Glass"],[data-scenic=true]) .studyCalendar button.studyCell b{font-size:12px}body:is([data-theme="Aurora Glass"],[data-scenic=true]) .studyCalendar button.studyCell span{font-size:10px}body:is([data-theme="Aurora Glass"],[data-scenic=true]) .insights[data-period=Month]{gap:10px}.orbit-time-labels small{font-size:9px}.orbit-time-labels small:nth-child(even){display:none}}
+@media(prefers-reduced-motion:reduce){body:is([data-theme="Aurora Glass"],[data-scenic=true]) *{scroll-behavior:auto!important;transition:none!important;animation-duration:.01ms!important}}
 
 /* Aurora Glass: zero study time stays visually empty, distinct from future dates. */
-body[data-theme="Aurora Glass"] .insights button.studyCell[data-level="0"]:not(.future){background:transparent;color:var(--sub);border:1px solid #403950}
-body[data-theme="Aurora Glass"] .insights .hourKey i[data-level="0"]{background:transparent;border:1px solid #767087}
+body:is([data-theme="Aurora Glass"],[data-scenic=true]) .insights button.studyCell[data-level="0"]:not(.future){background:transparent;color:var(--sub);border:1px solid #403950}
+body:is([data-theme="Aurora Glass"],[data-scenic=true]) .insights .hourKey i[data-level="0"]{background:transparent;border:1px solid #767087}
 
 /* Match the compact Statistics preview: controls above, calendar + day side by side,
    timeline next, monthly totals still available beneath. */
-body[data-theme="Aurora Glass"] .insights[data-period=Month]{gap:14px;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr)}
-body[data-theme="Aurora Glass"] .orbit-stat-toolbar,body[data-theme="Aurora Glass"] .orbit-month-metrics{grid-column:1/-1}
-body[data-theme="Aurora Glass"] .orbit-stat-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-body[data-theme="Aurora Glass"] .orbit-stat-toolbar .statNav{flex:1 1 auto;gap:10px}
-body[data-theme="Aurora Glass"] .orbit-stat-toolbar .statPick{margin:0;gap:8px;flex:0 0 auto}
-body[data-theme="Aurora Glass"] .orbit-stat-toolbar .statPick>*{flex:initial}
-body[data-theme="Aurora Glass"] .orbit-stat-toolbar .periods{margin:0}
-body[data-theme="Aurora Glass"] .orbit-stat-toolbar .stepper{margin:0}
-body[data-theme="Aurora Glass"] .insights[data-period=Month]>.orbit-stat-calendar,body[data-theme="Aurora Glass"] .insights[data-period=Month]>.orbit-premium-summary{padding:14px 17px;align-self:stretch}
-body[data-theme="Aurora Glass"] .orbit-stat-calendar .studyCalendar{margin:0 0 9px;gap:6px}
-body[data-theme="Aurora Glass"] .orbit-stat-calendar .studyCalendar>small{padding:3px 0 6px;line-height:1.15;font-weight:600}
-body[data-theme="Aurora Glass"] .orbit-stat-calendar .studyCalendar button.studyCell{min-height:clamp(45px,8vh,70px);padding:6px 8px;gap:1px}
-body[data-theme="Aurora Glass"] .orbit-stat-calendar .studyCalendar button.studyCell span{padding:0;background:transparent;height:auto;line-height:1.15;font-size:13px}
-body[data-theme="Aurora Glass"] .orbit-stat-calendar .hourKey{margin:10px 0 4px;gap:6px 12px}
-body[data-theme="Aurora Glass"] .orbit-stat-calendar .hourKey span{font-size:12px;gap:5px}
-body[data-theme="Aurora Glass"] .orbit-stat-calendar .hourKey i{width:15px;height:15px}
-body[data-theme="Aurora Glass"] .orbit-premium-summary{grid-template-columns:minmax(0,1fr) auto;align-content:start;gap:10px}
-body[data-theme="Aurora Glass"] .orbit-premium-summary>.orbit-day-totals,body[data-theme="Aurora Glass"] .orbit-premium-summary>h3,body[data-theme="Aurora Glass"] .orbit-premium-summary>.orbit-day-subjects,body[data-theme="Aurora Glass"] .orbit-premium-summary>small{grid-column:1/-1}
-body[data-theme="Aurora Glass"] .orbit-premium-summary .orbit-day-head{gap:4px;justify-content:flex-start}
-body[data-theme="Aurora Glass"] .orbit-premium-summary .orbit-day-head h2{font-size:clamp(15px,1.6vw,22px)}
-body[data-theme="Aurora Glass"] .orbit-premium-summary .orbit-day-head>small{font-size:10px;padding:1px 5px}
-body[data-theme="Aurora Glass"] .orbit-premium-summary .orbit-day-arrows{gap:4px}
-body[data-theme="Aurora Glass"] .orbit-premium-summary .orbit-day-arrows button{width:32px;height:34px}
-body[data-theme="Aurora Glass"] .orbit-premium-summary .orbit-day-totals{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-body[data-theme="Aurora Glass"] .orbit-premium-summary .orbit-day-totals>div{padding:11px 9px;gap:4px}
-body[data-theme="Aurora Glass"] .orbit-premium-summary .orbit-day-totals strong{font-size:clamp(16px,1.8vw,25px)}
-body[data-theme="Aurora Glass"] .orbit-premium-summary .orbit-day-totals small{font-size:12px;line-height:1.3}
-body[data-theme="Aurora Glass"] .orbit-month-metrics{padding:12px 16px}
-body[data-theme="Aurora Glass"] .orbit-month-metrics .statMetrics{grid-template-columns:repeat(4,minmax(0,1fr));margin:0;gap:9px}
-body[data-theme="Aurora Glass"] .orbit-month-metrics .statMetrics>div{padding:10px 12px}
-body[data-theme="Aurora Glass"] .orbit-day-detail .orbit-day-events{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px}
-body[data-theme="Aurora Glass"] .orbit-day-detail .orbit-day-event{margin:0;padding:9px 11px}
-@media(min-width:1050px){body[data-theme="Aurora Glass"] main:has(.insights[data-period=Month]){width:min(1440px,96%);padding-top:18px}body[data-theme="Aurora Glass"] main:has(.insights[data-period=Month])>.between{margin-bottom:8px}}
-@media(max-width:900px){body[data-theme="Aurora Glass"] .insights[data-period=Month]{grid-template-columns:minmax(0,1fr)}body[data-theme="Aurora Glass"] .orbit-stat-toolbar .statNav{flex:1 1 100%}body[data-theme="Aurora Glass"] .orbit-stat-toolbar .statPick{margin-left:auto}body[data-theme="Aurora Glass"] .orbit-day-detail .orbit-day-events{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:560px){body[data-theme="Aurora Glass"] .orbit-stat-toolbar{gap:6px}body[data-theme="Aurora Glass"] .orbit-stat-toolbar .statNav{justify-content:center}body[data-theme="Aurora Glass"] .orbit-stat-toolbar .statPick{margin:0 auto}body[data-theme="Aurora Glass"] .orbit-stat-calendar .studyCalendar button.studyCell{min-height:48px;padding:4px;gap:0}body[data-theme="Aurora Glass"] .orbit-stat-calendar .studyCalendar button.studyCell span{font-size:10px}body[data-theme="Aurora Glass"] .orbit-month-metrics .statMetrics{grid-template-columns:repeat(2,minmax(0,1fr))}body[data-theme="Aurora Glass"] .insights[data-period=Month]>.orbit-stat-calendar,body[data-theme="Aurora Glass"] .insights[data-period=Month]>.orbit-premium-summary{padding:12px}}
+body:is([data-theme="Aurora Glass"],[data-scenic=true]) .insights[data-period=Month]{gap:14px;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr)}
+body:is([data-theme="Aurora Glass"],[data-scenic=true]) .orbit-stat-toolbar,body:is([data-theme="Aurora Glass"],[data-scenic=true]) .orbit-month-metrics{grid-column:1/-1}
+body:is([data-theme="Aurora Glass"],[data-scenic=true]) .orbit-stat-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+body:is([data-theme="Aurora Glass"],[data-scenic=true]) .orbit-stat-toolbar .statNav{flex:1 1 auto;gap:10px}
+body:is([data-theme="Aurora Glass"],[data-scenic=true]) .orbit-stat-toolbar .statPick{margin:0;gap:8px;flex:0 0 auto}
+body:is([data-theme="Aurora Glass"],[data-scenic=true]) .orbit-stat-toolbar .statPick>*{flex:initial}
+body:is([data-theme="Aurora Glass"],[data-scenic=true]) .orbit-stat-toolbar .periods{margin:0}
+body:is([data-theme="Aurora Glass"],[data-scenic=true]) .orbit-stat-toolbar .stepper{margin:0}
+body:is([data-theme="Aurora Glass"],[data-scenic=true]) .insights[data-period=Month]>.orbit-stat-calendar,body:is([data-theme="Aurora Glass"],[data-scenic=true]) .insights[data-period=Month]>.orbit-premium-summary{padding:14px 17px;align-self:stretch}
+body:is([data-theme="Aurora Glass"],[data-scenic=true]) .orbit-stat-calendar .studyCalendar{margin:0 0 9px;gap:6px}
+body:is([data-theme="Aurora Glass"],[data-scenic=true]) .orbit-stat-calendar .studyCalendar>small{padding:3px 0 6px;line-height:1.15;font-weight:600}
+body:is([data-theme="Aurora Glass"],[data-scenic=true]) .orbit-stat-calendar .studyCalendar button.studyCell{min-height:clamp(45px,8vh,70px);padding:6px 8px;gap:1px}
+body:is([data-theme="Aurora Glass"],[data-scenic=true]) .orbit-stat-calendar .studyCalendar button.studyCell span{padding:0;background:transparent;height:auto;line-height:1.15;font-size:13px}
+body:is([data-theme="Aurora Glass"],[data-scenic=true]) .orbit-stat-calendar .hourKey{margin:10px 0 4px;gap:6px 12px}
+body:is([data-theme="Aurora Glass"],[data-scenic=true]) .orbit-stat-calendar .hourKey span{font-size:12px;gap:5px}
+body:is([data-theme="Aurora Glass"],[data-scenic=true]) .orbit-stat-calendar .hourKey i{width:15px;height:15px}
+body:is([data-theme="Aurora Glass"],[data-scenic=true]) .orbit-premium-summary{grid-template-columns:minmax(0,1fr) auto;align-content:start;gap:10px}
+body:is([data-theme="Aurora Glass"],[data-scenic=true]) .orbit-premium-summary>.orbit-day-totals,body:is([data-theme="Aurora Glass"],[data-scenic=true]) .orbit-premium-summary>h3,body:is([data-theme="Aurora Glass"],[data-scenic=true]) .orbit-premium-summary>.orbit-day-subjects,body:is([data-theme="Aurora Glass"],[data-scenic=true]) .orbit-premium-summary>small{grid-column:1/-1}
+body:is([data-theme="Aurora Glass"],[data-scenic=true]) .orbit-premium-summary .orbit-day-head{gap:4px;justify-content:flex-start}
+body:is([data-theme="Aurora Glass"],[data-scenic=true]) .orbit-premium-summary .orbit-day-head h2{font-size:clamp(15px,1.6vw,22px)}
+body:is([data-theme="Aurora Glass"],[data-scenic=true]) .orbit-premium-summary .orbit-day-head>small{font-size:10px;padding:1px 5px}
+body:is([data-theme="Aurora Glass"],[data-scenic=true]) .orbit-premium-summary .orbit-day-arrows{gap:4px}
+body:is([data-theme="Aurora Glass"],[data-scenic=true]) .orbit-premium-summary .orbit-day-arrows button{width:32px;height:34px}
+body:is([data-theme="Aurora Glass"],[data-scenic=true]) .orbit-premium-summary .orbit-day-totals{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+body:is([data-theme="Aurora Glass"],[data-scenic=true]) .orbit-premium-summary .orbit-day-totals>div{padding:11px 9px;gap:4px}
+body:is([data-theme="Aurora Glass"],[data-scenic=true]) .orbit-premium-summary .orbit-day-totals strong{font-size:clamp(16px,1.8vw,25px)}
+body:is([data-theme="Aurora Glass"],[data-scenic=true]) .orbit-premium-summary .orbit-day-totals small{font-size:12px;line-height:1.3}
+body:is([data-theme="Aurora Glass"],[data-scenic=true]) .orbit-month-metrics{padding:12px 16px}
+body:is([data-theme="Aurora Glass"],[data-scenic=true]) .orbit-month-metrics .statMetrics{grid-template-columns:repeat(4,minmax(0,1fr));margin:0;gap:9px}
+body:is([data-theme="Aurora Glass"],[data-scenic=true]) .orbit-month-metrics .statMetrics>div{padding:10px 12px}
+body:is([data-theme="Aurora Glass"],[data-scenic=true]) .orbit-day-detail .orbit-day-events{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px}
+body:is([data-theme="Aurora Glass"],[data-scenic=true]) .orbit-day-detail .orbit-day-event{margin:0;padding:9px 11px}
+@media(min-width:1050px){body:is([data-theme="Aurora Glass"],[data-scenic=true]) main:has(.insights[data-period=Month]){width:min(1440px,96%);padding-top:18px}body:is([data-theme="Aurora Glass"],[data-scenic=true]) main:has(.insights[data-period=Month])>.between{margin-bottom:8px}}
+@media(max-width:900px){body:is([data-theme="Aurora Glass"],[data-scenic=true]) .insights[data-period=Month]{grid-template-columns:minmax(0,1fr)}body:is([data-theme="Aurora Glass"],[data-scenic=true]) .orbit-stat-toolbar .statNav{flex:1 1 100%}body:is([data-theme="Aurora Glass"],[data-scenic=true]) .orbit-stat-toolbar .statPick{margin-left:auto}body:is([data-theme="Aurora Glass"],[data-scenic=true]) .orbit-day-detail .orbit-day-events{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){body:is([data-theme="Aurora Glass"],[data-scenic=true]) .orbit-stat-toolbar{gap:6px}body:is([data-theme="Aurora Glass"],[data-scenic=true]) .orbit-stat-toolbar .statNav{justify-content:center}body:is([data-theme="Aurora Glass"],[data-scenic=true]) .orbit-stat-toolbar .statPick{margin:0 auto}body:is([data-theme="Aurora Glass"],[data-scenic=true]) .orbit-stat-calendar .studyCalendar button.studyCell{min-height:48px;padding:4px;gap:0}body:is([data-theme="Aurora Glass"],[data-scenic=true]) .orbit-stat-calendar .studyCalendar button.studyCell span{font-size:10px}body:is([data-theme="Aurora Glass"],[data-scenic=true]) .orbit-month-metrics .statMetrics{grid-template-columns:repeat(2,minmax(0,1fr))}body:is([data-theme="Aurora Glass"],[data-scenic=true]) .insights[data-period=Month]>.orbit-stat-calendar,body:is([data-theme="Aurora Glass"],[data-scenic=true]) .insights[data-period=Month]>.orbit-premium-summary{padding:12px}}
 
 /* Independent focus timer palette: classic is the normal white/dark timer. */
 .hero[data-swatch=Classic],.timer-colour-preview[data-swatch=Classic],.wall-preview[data-swatch=Classic],.timer-colour-choices [data-swatch=Classic]{--darkAccent:#f8f6ff;--lightAccent:#25252b}
@@ -271,10 +271,10 @@ body .hero[data-light-wall=true] .quoteStrip svg,body .hero[data-light-wall=true
 @media(max-width:480px){body .hero .quoteStrip{padding:5px 8px;gap:6px}body .hero .quoteStrip span{font-size:14px}}
 /* Desktop Statistics: use the available viewport instead of the 1100px home limit. */
 @media(min-width:901px){
- body main.clean-main[data-orbit-page="1"],body[data-theme="Aurora Glass"] main.clean-main[data-orbit-page="1"]{width:min(1600px,calc(100% - 40px));max-width:none;padding-top:18px}
+ body main.clean-main[data-orbit-page="1"],body:is([data-theme="Aurora Glass"],[data-scenic=true]) main.clean-main[data-orbit-page="1"]{width:min(1600px,calc(100% - 40px));max-width:none;padding-top:18px}
  body main.clean-main[data-orbit-page="1"]>.between{margin-bottom:12px}
- body[data-theme="Aurora Glass"] .insights[data-period=Month]{grid-template-columns:minmax(0,2.35fr) minmax(300px,1fr);gap:16px}
- body[data-theme="Aurora Glass"] .insights[data-period=Month]>.orbit-stat-toolbar,body[data-theme="Aurora Glass"] .insights[data-period=Month]>.orbit-day-detail,body[data-theme="Aurora Glass"] .insights[data-period=Month]>.orbit-month-metrics,body[data-theme="Aurora Glass"] .insights[data-period=Month]>.statSplit{grid-column:1/-1}
+ body:is([data-theme="Aurora Glass"],[data-scenic=true]) .insights[data-period=Month]{grid-template-columns:minmax(0,2.35fr) minmax(300px,1fr);gap:16px}
+ body:is([data-theme="Aurora Glass"],[data-scenic=true]) .insights[data-period=Month]>.orbit-stat-toolbar,body:is([data-theme="Aurora Glass"],[data-scenic=true]) .insights[data-period=Month]>.orbit-day-detail,body:is([data-theme="Aurora Glass"],[data-scenic=true]) .insights[data-period=Month]>.orbit-month-metrics,body:is([data-theme="Aurora Glass"],[data-scenic=true]) .insights[data-period=Month]>.statSplit{grid-column:1/-1}
 }
 
 /* Desktop header: align branding left and sync/menu right across every page. */
@@ -289,11 +289,68 @@ body[data-accent=Black] :is(.bars div div,.column>div,.statTrack>span){backgroun
 .accentChoices [data-swatch=Black] i{background:#111114;border:1px solid #8d8d95}
 .timer-colour-choices [data-swatch=Classic] i{border:1px solid #9c9ca5}
 .timer-colour-choices{margin:8px 0 10px}
-body .hero[data-swatch=Black][data-light-wall]{--timer-on-accent:#fff;--timer-control-bg:rgba(247,247,250,.94);--timer-shadow:0 1px 3px #fff,0 2px 9px #fff8}
-body .hero[data-swatch=Black][data-light-wall=false] .digits{-webkit-text-stroke:1.2px #f7f7fa}
+body .hero[data-swatch=Black][data-light-wall]{--timer-on-accent:#fff;--timer-control-bg:rgba(196,207,225,.62);--timer-shadow:none}
+body .hero[data-swatch=Black] .digits{-webkit-text-stroke:0;text-shadow:none;color:#111114}
 body .hero[data-swatch=Black] :is(.primary,.modes button[aria-pressed=true]){background:#111114;color:white;box-shadow:inset 0 0 0 1px #85858c}
 body .hero[data-swatch=Black] :is(.hero-break,.timer-mode-detail){background:var(--timer-control-bg);color:#111114;border-radius:9px;padding:4px 9px;text-shadow:none}
 body .hero[data-swatch=Black] button:focus-visible{outline-color:#fff;box-shadow:0 0 0 2px #111114}
-.wall-preview[data-swatch=Black]>span:not(.dark-preview-text){-webkit-text-stroke:.8px #f7f7fa;text-shadow:0 1px 3px #fff}
+.wall-preview[data-swatch=Black]>span{-webkit-text-stroke:0;text-shadow:none;color:#111114}
 @media(min-width:901px){body .clean-header strong{font-size:26px}}
 @media(min-width:481px) and (max-width:900px){body .clean-header strong{font-size:19px}}
+
+/* Charcoal is an independent neutral palette, similar to Black but softer. */
+body[data-accent=Charcoal],[data-swatch=Charcoal]{--darkAccent:#41434a;--lightAccent:#393b41}
+body[data-accent=Charcoal][data-scheme=dark]{--tone:#d4d5dc;--chip:#393b41}
+body[data-accent=Charcoal] :is(.primary,.periods [aria-pressed=true],.modes button[aria-pressed=true],.on):not(.hero *){background:#393b41;color:#fff;box-shadow:inset 0 0 0 1px #85858c}
+body[data-accent=Charcoal] :is(.avatar,.round,.stepper button,.statPick button,.wall-categories button[aria-pressed=true]):not(.hero *){background:#393b41;color:#f5f5f8;border:1px solid #77777f}
+body[data-accent=Charcoal] :is(.bars div div,.column>div,.statTrack>span){background:#393b41;box-shadow:inset 0 0 0 1px #93939a}
+.accentChoices [data-swatch=Charcoal] i{border:1px solid #8d8d95}
+body .hero[data-swatch=Charcoal][data-light-wall]{--timer-on-accent:#fff;--timer-control-bg:rgba(196,207,225,.65);--timer-shadow:none}
+body .hero[data-swatch=Charcoal] .digits{-webkit-text-stroke:0;text-shadow:none}
+body .hero[data-swatch=Charcoal] :is(.primary,.modes button[aria-pressed=true]){background:#393b41;color:white;box-shadow:inset 0 0 0 1px #85858c}
+body .hero[data-swatch=Charcoal] :is(.hero-break,.timer-mode-detail){background:var(--timer-control-bg);color:#393b41;border-radius:9px;padding:4px 9px;text-shadow:none}
+body .hero[data-swatch=Charcoal] button:focus-visible{outline-color:#fff;box-shadow:0 0 0 2px #393b41}
+.wall-preview[data-swatch=Charcoal]>span{text-shadow:none}
+body[data-scenic=true]{background:linear-gradient(180deg,rgba(12,15,24,.42),rgba(12,15,24,.48) 45%,rgba(10,13,20,.71)),var(--scenic-image) center center/cover fixed;background-color:var(--page);--line:#7c81944d;--sub:#d2d4df;--deep:#10121c}
+body[data-scenic=true] header{background:color-mix(in srgb,var(--page) 87%,transparent);border-color:var(--line)}
+body[data-scenic=true] main section:not(.hero),body[data-scenic=true] .menu-grid-drawer,body[data-scenic=true] .veil section{background:linear-gradient(145deg,color-mix(in srgb,var(--card) 89%,transparent),color-mix(in srgb,var(--page) 91%,transparent));border-color:var(--line);backdrop-filter:blur(5px)}
+body[data-scenic=true] .hero{border-color:var(--line)}
+@media(max-width:700px){body[data-scenic=true]{background-attachment:scroll}}
+.scenic-theme-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.scenic-theme-choices button{display:grid;grid-template-columns:minmax(0,1fr);gap:0;align-items:stretch;padding:0;overflow:hidden;border:1px solid var(--line);border-radius:12px;color:var(--ink);text-align:left;background:var(--card);min-width:0}
+.scenic-theme-choices button[aria-pressed=true]{outline:2px solid var(--tone);outline-offset:1px}
+.scenic-theme-image{display:block;width:100%;height:auto;aspect-ratio:16/9;background:var(--scenic-image) center/cover}
+.scenic-theme-name{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:9px 10px;font-size:13px;line-height:1.25;min-height:38px}
+.scenic-theme-name svg{width:15px;height:15px}
+
+/* Full website photo is local to this browser; other devices use a neutral fallback. */
+body[data-theme="My website photo"]{--scenic-image:url("./dusk.svg");--page:#161b2a;--card:#242b3d}
+.website-photo-setting{display:grid;gap:10px;margin-bottom:16px}
+.website-photo-setting label{display:grid;gap:6px;padding:10px;border:1px solid var(--line);border-radius:12px}
+.website-photo-setting input[type=file]{width:100%;font-size:13px}
+.website-photo-preview{display:flex;gap:9px;justify-content:flex-start;min-height:60px;border:1px solid var(--line);color:var(--ink);background:var(--card)}
+.website-photo-preview span{display:block;width:80px;height:45px;border-radius:7px;background-position:center;background-size:cover;flex-shrink:0}
+.website-photo-preview[aria-pressed=true]{outline:2px solid var(--tone)}
+/* Compact exam countdown remains in the header next to sync, not in the timer. */
+.clean-header .header-exam{display:flex;align-items:center;gap:7px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;white-space:nowrap;max-width:min(280px,35vw);min-width:0;font-size:12px;background:color-mix(in srgb,var(--card) 85%,transparent);color:var(--ink)}
+.header-exam svg{width:15px;height:15px;color:var(--tone)}
+.header-exam-title{overflow:hidden;text-overflow:ellipsis;max-width:105px}
+.header-exam b{font-size:13px;font-variant-numeric:tabular-nums;color:var(--tone);margin:0;white-space:nowrap}
+@media(max-width:680px){.clean-header .header-exam{gap:3px;padding:5px 7px;max-width:none}.header-exam-title,.header-exam svg{display:none}.header-exam b{font-size:11px}}
+@media(max-width:380px){body .clean-header .wrap{flex-wrap:wrap;height:auto;min-height:62px;padding:7px 0;row-gap:5px}.clean-header .header-exam{order:5;flex-basis:100%;justify-content:center}.header-exam-title{display:inline}}
+/* Home quote replaces the old countdown; timer stays clear in all modes. */
+body .home-quote{width:100%;display:flex;align-items:center;gap:14px;min-height:56px;margin:0 0 14px;padding:8px 16px;line-height:1.45;color:var(--ink);background:color-mix(in srgb,var(--card) 91%,transparent);border:1px solid var(--line);border-radius:15px}
+body .home-quote span{flex:1;text-align:center;font-size:clamp(15px,1.25vw,19px);font-weight:550;overflow-wrap:anywhere}
+body .home-quote>svg{width:23px;height:23px;color:var(--tone)}
+body .home-quote button{min-width:36px;min-height:36px;margin-left:0}
+body .hero:fullscreen{gap:clamp(16px,3.2vh,32px);padding:clamp(20px,4vh,42px) 22px}
+body .hero:fullscreen .timer-mode-switch{gap:9px}
+body .hero:fullscreen .digits{margin:5px 0}
+body .hero:fullscreen .actions{gap:14px}
+body .hero:fullscreen .quoteStrip{display:none!important}
+@media(min-width:901px){
+ body main.clean-main[data-orbit-page="0"],body:is([data-theme="Aurora Glass"],[data-scenic=true]) main.clean-main[data-orbit-page="0"]{width:min(1600px,calc(100% - 40px));max-width:none;padding-top:18px}
+ body main.clean-main[data-orbit-page="0"] .hero:not(:fullscreen){min-height:clamp(340px,50vh,460px);gap:clamp(16px,2.4vh,24px);padding:26px 20px}
+ body main.clean-main[data-orbit-page="0"] .home-dashboard{gap:16px;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+}
+@media(max-height:560px){body .hero:fullscreen{gap:10px;padding:12px 14px}body .hero:fullscreen .digits{font-size:min(14vw,24vh);margin:0}body .hero:fullscreen .timer-mode-switch{gap:4px}}
