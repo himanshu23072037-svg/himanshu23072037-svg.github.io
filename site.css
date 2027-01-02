@@ -429,3 +429,37 @@ body .break-history tbody td:last-child{text-align:right}
 .nova-live-break{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:12px;background:var(--chip)}
 .nova-live-break strong{display:block;font-variant-numeric:tabular-nums;margin-top:3px}
 @media(max-width:480px){body .break-history :is(td,th){font-size:12px;padding-inline:4px}}
+
+/* Minimal local music player, following the active StudyNova theme. */
+body .nova-home-music{display:flex;align-items:center;gap:10px;padding:12px 15px}
+.nova-home-music>svg{width:21px;height:21px;color:var(--tone);flex-shrink:0}
+body .nova-home-music h2{margin:0;font-size:15px;flex:1}
+body .nova-music-veil>section.nova-music-panel{width:min(460px,94vw);max-height:88vh;overflow:auto;padding:20px;display:grid;gap:12px}
+.nova-music-panel h2,.nova-music-panel h3{margin:0}
+.nova-music-now{display:flex;align-items:center;gap:13px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--chip)}
+.nova-music-art{height:50px;width:50px;display:grid;place-items:center;flex-shrink:0;border:1px solid var(--line);border-radius:12px;background:var(--page);color:var(--tone)}
+.nova-music-art svg{width:26px;height:26px}
+.nova-music-title{display:grid;gap:4px;min-width:0}
+.nova-music-title strong,.nova-mini-title{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+body .nova-music-panel input[type=range]{width:100%;accent-color:var(--tone);padding:0;min-height:16px}
+.nova-music-time{display:flex;justify-content:space-between;gap:12px;font-variant-numeric:tabular-nums;font-size:12px;color:var(--sub);margin-top:-8px}
+.nova-music-transport{display:flex;justify-content:center;align-items:center;gap:12px}
+body .nova-music-transport button{display:grid;place-items:center;width:42px;height:42px;padding:0;border-radius:50%;font-size:20px}
+body .nova-music-transport .nova-music-play{width:53px;height:53px;background:var(--tone);color:var(--page);border:0}
+body .nova-music-transport .nova-music-loop[aria-pressed=true]{color:var(--tone);border-color:var(--tone)}
+.nova-music-settings{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.nova-music-settings label{display:grid;gap:6px;min-width:0;font-size:13px}
+.nova-music-listhead h3{font-size:15px}
+.nova-music-list{max-height:180px;overflow:auto;display:grid;gap:5px}
+.nova-music-track{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:9px;padding:4px;min-width:0}
+.nova-music-track[data-current=true]{border-color:var(--tone)}
+body .nova-music-track>button:first-child{border:0;background:transparent;display:flex;align-items:center;gap:8px;flex:1;min-width:0;text-align:left;padding:6px}
+.nova-music-track>button:first-child svg{flex-shrink:0;width:16px;height:16px}
+.nova-music-track span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nova-music-message{color:var(--ink)}
+.nova-music-note{color:var(--sub);text-align:center}
+.nova-music-mini{position:fixed;bottom:16px;right:16px;z-index:35;display:flex;gap:6px;align-items:center;max-width:min(260px,85vw);padding:6px;border:1px solid var(--line);border-radius:12px;background:var(--card);box-shadow:0 6px 22px #0004}
+body .nova-music-mini button{padding:7px;min-width:0}
+.nova-music-mini svg{width:16px;height:16px}
+body .nova-music-mini .nova-mini-title{border:0;text-align:left;background:transparent}
+@media(max-width:480px){body .nova-music-veil>section.nova-music-panel{padding:15px;gap:9px}.nova-music-mini{bottom:8px;right:8px}}
