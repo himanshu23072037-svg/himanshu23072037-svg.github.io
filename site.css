@@ -386,3 +386,32 @@ body .home-heading{align-items:center;justify-content:space-between;gap:12px;mar
 .home-status-group .home-exam-empty{cursor:pointer;text-align:left;color:var(--ink)}
 .home-status-group .home-exam-empty .today-top-value strong{font-size:17px}
 @media(max-width:700px){.home-status-group{gap:7px}.home-status-group .today-top-total{min-height:48px;padding:7px 9px}.home-status-group .today-top-value strong{font-size:16px}.home-status-group .today-top-value small{max-width:155px}.home-status-group .home-exam-empty .today-top-value strong{font-size:15px}}
+
+/* Monthly statistics: five compact, responsive cards and selected-day details. */
+body .insights[data-period="Month"] .statMetrics,
+body:is([data-theme="Aurora Glass"],[data-scenic=true]) .insights[data-period="Month"] .statMetrics{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+body .insights[data-period="Month"] .statMetrics>div{min-width:0;padding:11px 12px}
+body .insights[data-period="Month"] .statMetrics strong{font-size:clamp(17px,1.7vw,27px);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+body .insights[data-period="Month"] .statMetrics small{white-space:normal}
+@media(max-width:1000px){body .insights[data-period="Month"] .statMetrics,body:is([data-theme="Aurora Glass"],[data-scenic=true]) .insights[data-period="Month"] .statMetrics{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){body .insights[data-period="Month"] .statMetrics,body:is([data-theme="Aurora Glass"],[data-scenic=true]) .insights[data-period="Month"] .statMetrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+body .insights .nova-detail-card{border:1px solid var(--line);border-radius:12px;background:var(--page);padding:13px;margin:0;min-width:0;display:grid;gap:9px;align-content:start}
+body .orbit-premium-summary .nova-detail-card{margin-top:11px}
+body .nova-detail-card h3{display:flex;align-items:center;gap:7px;margin:0;font-size:15px}
+.nova-detail-card h3 svg{color:var(--tone);width:17px;height:17px;flex-shrink:0}
+.nova-donut{width:min(132px,80%);aspect-ratio:1;border-radius:50%;margin:4px auto;display:grid;place-items:center}
+.nova-donut>div{width:72%;height:72%;background:var(--page);border-radius:50%;display:grid;place-items:center;font-size:12px;color:var(--sub);text-align:center}
+body .nova-distribution .orbit-day-subjects>div{grid-template-columns:10px minmax(0,1fr) auto;gap:7px;padding:6px 0}
+body .nova-distribution .orbit-day-subjects b{white-space:nowrap;font-size:12px}
+body .nova-goal>strong{font-size:26px;color:var(--tone);line-height:1.1}
+.nova-goal progress{width:100%;height:8px;accent-color:var(--tone)}
+/* Independent, recoverable deletion controls; keep the choice button and delete button separate. */
+.nova-choice-wrap{position:relative;min-width:0;display:block}
+body .nova-choice-wrap>button:not(.nova-choice-delete){width:100%;padding-right:37px;min-width:0}
+body .nova-choice-wrap>button.nova-choice-delete{position:absolute;z-index:2;top:5px;right:5px;display:grid;place-items:center;min-width:24px;min-height:24px;width:24px;height:24px;padding:0;border-radius:7px;border:1px solid #ffffff35;background:#1b1b23;color:#f5b5b5;font-size:20px;line-height:1;box-shadow:none}
+body .nova-choice-wrap>button.nova-choice-delete:hover{background:#7a283a;color:white}
+body .nova-choice-wrap>button.nova-choice-delete:focus-visible{outline:2px solid var(--tone)}
+body .scenic-theme-choices .nova-choice-wrap>button:not(.nova-choice-delete){padding-right:0}
+body .scenic-theme-choices .nova-choice-wrap .scenic-theme-name{padding-right:27px}
+body .themes.walls .nova-choice-wrap>button:not(.nova-choice-delete){padding-right:0}
+.nova-restore-choices{margin:5px 0 12px;display:block}
