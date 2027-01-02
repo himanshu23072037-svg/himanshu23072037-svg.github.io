@@ -273,6 +273,9 @@ body .hero[data-light-wall=true] .quoteStrip svg,body .hero[data-light-wall=true
 @media(min-width:901px){
  body main.clean-main[data-orbit-page="1"],body[data-theme="Aurora Glass"] main.clean-main[data-orbit-page="1"]{width:min(1600px,calc(100% - 40px));max-width:none;padding-top:18px}
  body main.clean-main[data-orbit-page="1"]>.between{margin-bottom:12px}
- body[data-theme="Aurora Glass"] .insights[data-period=Month]{grid-template-columns:minmax(0,2.1fr) minmax(300px,1fr);gap:16px}
+ body[data-theme="Aurora Glass"] .insights[data-period=Month]{grid-template-columns:minmax(0,2.35fr) minmax(300px,1fr);gap:16px}
  body[data-theme="Aurora Glass"] .insights[data-period=Month]>.orbit-stat-toolbar,body[data-theme="Aurora Glass"] .insights[data-period=Month]>.orbit-day-detail,body[data-theme="Aurora Glass"] .insights[data-period=Month]>.orbit-month-metrics,body[data-theme="Aurora Glass"] .insights[data-period=Month]>.statSplit{grid-column:1/-1}
 }
+
+/* Desktop header: align branding left and sync/menu right across every page. */
+@media(min-width:901px){body .clean-header .wrap{width:calc(100% - 40px);max-width:none;margin-inline:auto;justify-content:flex-start}body .clean-header .header-spacer{flex:1 1 auto}body .clean-header .hamburger{flex:0 0 auto}}
