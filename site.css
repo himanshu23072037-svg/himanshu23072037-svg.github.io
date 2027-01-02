@@ -37,7 +37,7 @@ button.home-break-total{width:100%;padding:12px;border:1px solid var(--line);bac
 @media(max-width:480px){.orbit-order-group-head,.orbit-order-row{padding-right:8px}.orbit-order-actions{justify-content:flex-end}.orbit-order-actions .link{margin-right:0}.orbit-order-actions button{flex:1 1 auto}}
 
 
-/* Timer accent follows Themes > Accent, with a wallpaper-aware contrast pair. */
+/* Timer colour uses a wallpaper-aware contrast pair; its palette is set on the hero independently. */
 body .hero[data-light-wall]{
   --timer-accent:var(--darkAccent,#c7afff);
   --timer-on-accent:#16161c;
@@ -251,3 +251,28 @@ body[data-theme="Aurora Glass"] .orbit-day-detail .orbit-day-event{margin:0;padd
 @media(min-width:1050px){body[data-theme="Aurora Glass"] main:has(.insights[data-period=Month]){width:min(1440px,96%);padding-top:18px}body[data-theme="Aurora Glass"] main:has(.insights[data-period=Month])>.between{margin-bottom:8px}}
 @media(max-width:900px){body[data-theme="Aurora Glass"] .insights[data-period=Month]{grid-template-columns:minmax(0,1fr)}body[data-theme="Aurora Glass"] .orbit-stat-toolbar .statNav{flex:1 1 100%}body[data-theme="Aurora Glass"] .orbit-stat-toolbar .statPick{margin-left:auto}body[data-theme="Aurora Glass"] .orbit-day-detail .orbit-day-events{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){body[data-theme="Aurora Glass"] .orbit-stat-toolbar{gap:6px}body[data-theme="Aurora Glass"] .orbit-stat-toolbar .statNav{justify-content:center}body[data-theme="Aurora Glass"] .orbit-stat-toolbar .statPick{margin:0 auto}body[data-theme="Aurora Glass"] .orbit-stat-calendar .studyCalendar button.studyCell{min-height:48px;padding:4px;gap:0}body[data-theme="Aurora Glass"] .orbit-stat-calendar .studyCalendar button.studyCell span{font-size:10px}body[data-theme="Aurora Glass"] .orbit-month-metrics .statMetrics{grid-template-columns:repeat(2,minmax(0,1fr))}body[data-theme="Aurora Glass"] .insights[data-period=Month]>.orbit-stat-calendar,body[data-theme="Aurora Glass"] .insights[data-period=Month]>.orbit-premium-summary{padding:12px}}
+
+/* Independent focus timer palette: classic is the normal white/dark timer. */
+.hero[data-swatch=Classic],.timer-colour-preview[data-swatch=Classic],.wall-preview[data-swatch=Classic]{--darkAccent:#f8f6ff;--lightAccent:#25252b}
+body .hero[data-swatch]{--tone:var(--timer-accent)}
+body .hero[data-timer-classic=true][data-light-wall=false]{--timer-on-accent:#24183e}
+.timer-colour-choice{display:flex;align-items:center;gap:10px;margin:8px 0}
+.timer-colour-choice .timer-colour-preview{width:22px;height:22px;border:1px solid var(--line);background:var(--darkAccent);flex-shrink:0}
+body[data-scheme=light] .timer-colour-choice .timer-colour-preview{background:var(--lightAccent)}
+.timer-colour-choice select{flex:1;min-width:0;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+body .hero .quoteStrip,body .hero:fullscreen .quoteStrip{width:min(100%,720px);max-width:100%;margin:3px 0 0;min-height:48px;padding:6px 12px;gap:10px;border-radius:12px;background:rgba(17,18,32,.83);border:1px solid rgba(248,246,255,.23);color:#f8f6ff;line-height:1.45;box-shadow:0 3px 12px #0002;text-align:center}
+body .hero .quoteStrip span{flex:1;min-width:0;overflow-wrap:anywhere;font-size:clamp(14px,1.1vw,17px);font-weight:500}
+body .hero .quoteStrip svg,body .hero .quoteStrip button{color:#e9dfff}
+body .hero .quoteStrip button{min-width:36px;min-height:36px;padding:7px;margin-left:0}
+body .hero .quoteStrip button:hover{background:#ffffff18;color:#fff}
+body .hero[data-light-wall=true] .quoteStrip{background:rgba(255,255,255,.94);color:#232434;border-color:#34344738}
+body .hero[data-light-wall=true] .quoteStrip svg,body .hero[data-light-wall=true] .quoteStrip button{color:#403264}
+@media(max-height:560px){body .hero:fullscreen{gap:8px;padding:10px 14px}body .hero:fullscreen .quoteStrip{min-height:40px;margin:0}body .hero:fullscreen .digits{font-size:min(14vw,24vh)}}
+@media(max-width:480px){body .hero .quoteStrip{padding:5px 8px;gap:6px}body .hero .quoteStrip span{font-size:14px}}
+/* Desktop Statistics: use the available viewport instead of the 1100px home limit. */
+@media(min-width:901px){
+ body main.clean-main[data-orbit-page="1"],body[data-theme="Aurora Glass"] main.clean-main[data-orbit-page="1"]{width:min(1600px,calc(100% - 40px));max-width:none;padding-top:18px}
+ body main.clean-main[data-orbit-page="1"]>.between{margin-bottom:12px}
+ body[data-theme="Aurora Glass"] .insights[data-period=Month]{grid-template-columns:minmax(0,2.1fr) minmax(300px,1fr);gap:16px}
+ body[data-theme="Aurora Glass"] .insights[data-period=Month]>.orbit-stat-toolbar,body[data-theme="Aurora Glass"] .insights[data-period=Month]>.orbit-day-detail,body[data-theme="Aurora Glass"] .insights[data-period=Month]>.orbit-month-metrics,body[data-theme="Aurora Glass"] .insights[data-period=Month]>.statSplit{grid-column:1/-1}
+}
