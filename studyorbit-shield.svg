@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 64 64">
+<defs><linearGradient id="shield" x1="5" y1="2" x2="57" y2="66" gradientUnits="userSpaceOnUse"><stop stop-color="#9181ff"/><stop offset="1" stop-color="#5146cb"/></linearGradient><linearGradient id="planet" x1="17" y1="20" x2="49" y2="43" gradientUnits="userSpaceOnUse"><stop stop-color="#b1a5ff"/><stop offset="1" stop-color="#6255dd"/></linearGradient></defs>
+<path d="M32 4 57 14v17c0 12-9.4 22.3-25 29C16.4 53.3 7 43 7 31V14L32 4Z" fill="#141725" stroke="url(#shield)" stroke-width="5" stroke-linejoin="round"/>
+<ellipse cx="32" cy="29" rx="14.2" ry="12.8" fill="url(#planet)" transform="rotate(-27 32 29)"/>
+<ellipse cx="32" cy="29" rx="21" ry="7" fill="none" stroke="#171a2d" stroke-width="4" transform="rotate(-34 32 29)"/>
+<path d="M14.4 37.5c5.1 1.7 16.9-1.2 27.1-8.1 7-4.7 10.5-9.3 8.2-11.1" fill="none" stroke="#8e81f5" stroke-width="2.2" stroke-linecap="round"/>
+</svg>
