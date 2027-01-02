@@ -253,7 +253,7 @@ body[data-theme="Aurora Glass"] .orbit-day-detail .orbit-day-event{margin:0;padd
 @media(max-width:560px){body[data-theme="Aurora Glass"] .orbit-stat-toolbar{gap:6px}body[data-theme="Aurora Glass"] .orbit-stat-toolbar .statNav{justify-content:center}body[data-theme="Aurora Glass"] .orbit-stat-toolbar .statPick{margin:0 auto}body[data-theme="Aurora Glass"] .orbit-stat-calendar .studyCalendar button.studyCell{min-height:48px;padding:4px;gap:0}body[data-theme="Aurora Glass"] .orbit-stat-calendar .studyCalendar button.studyCell span{font-size:10px}body[data-theme="Aurora Glass"] .orbit-month-metrics .statMetrics{grid-template-columns:repeat(2,minmax(0,1fr))}body[data-theme="Aurora Glass"] .insights[data-period=Month]>.orbit-stat-calendar,body[data-theme="Aurora Glass"] .insights[data-period=Month]>.orbit-premium-summary{padding:12px}}
 
 /* Independent focus timer palette: classic is the normal white/dark timer. */
-.hero[data-swatch=Classic],.timer-colour-preview[data-swatch=Classic],.wall-preview[data-swatch=Classic]{--darkAccent:#f8f6ff;--lightAccent:#25252b}
+.hero[data-swatch=Classic],.timer-colour-preview[data-swatch=Classic],.wall-preview[data-swatch=Classic],.timer-colour-choices [data-swatch=Classic]{--darkAccent:#f8f6ff;--lightAccent:#25252b}
 body .hero[data-swatch]{--tone:var(--timer-accent)}
 body .hero[data-timer-classic=true][data-light-wall=false]{--timer-on-accent:#24183e}
 .timer-colour-choice{display:flex;align-items:center;gap:10px;margin:8px 0}
@@ -279,3 +279,21 @@ body .hero[data-light-wall=true] .quoteStrip svg,body .hero[data-light-wall=true
 
 /* Desktop header: align branding left and sync/menu right across every page. */
 @media(min-width:901px){body .clean-header .wrap{width:calc(100% - 40px);max-width:none;margin-inline:auto;justify-content:flex-start}body .clean-header .header-spacer{flex:1 1 auto}body .clean-header .hamburger{flex:0 0 auto}}
+
+/* Black accent and timer colour with accessible contrast on both wallpaper types. */
+body[data-accent=Black],[data-swatch=Black]{--darkAccent:#111114;--lightAccent:#111114}
+body[data-accent=Black][data-scheme=dark]{--tone:#d7d7de;--chip:#161619}
+body[data-accent=Black] :is(.primary,.periods [aria-pressed=true],.modes button[aria-pressed=true],.on):not(.hero *){background:#111114;color:#fff;box-shadow:inset 0 0 0 1px #85858c}
+body[data-accent=Black] :is(.avatar,.round,.stepper button,.statPick button,.wall-categories button[aria-pressed=true]):not(.hero *){background:#111114;color:#f5f5f8;border:1px solid #77777f}
+body[data-accent=Black] :is(.bars div div,.column>div,.statTrack>span){background:#111114;box-shadow:inset 0 0 0 1px #93939a}
+.accentChoices [data-swatch=Black] i{background:#111114;border:1px solid #8d8d95}
+.timer-colour-choices [data-swatch=Classic] i{border:1px solid #9c9ca5}
+.timer-colour-choices{margin:8px 0 10px}
+body .hero[data-swatch=Black][data-light-wall]{--timer-on-accent:#fff;--timer-control-bg:rgba(247,247,250,.94);--timer-shadow:0 1px 3px #fff,0 2px 9px #fff8}
+body .hero[data-swatch=Black][data-light-wall=false] .digits{-webkit-text-stroke:1.2px #f7f7fa}
+body .hero[data-swatch=Black] :is(.primary,.modes button[aria-pressed=true]){background:#111114;color:white;box-shadow:inset 0 0 0 1px #85858c}
+body .hero[data-swatch=Black] :is(.hero-break,.timer-mode-detail){background:var(--timer-control-bg);color:#111114;border-radius:9px;padding:4px 9px;text-shadow:none}
+body .hero[data-swatch=Black] button:focus-visible{outline-color:#fff;box-shadow:0 0 0 2px #111114}
+.wall-preview[data-swatch=Black]>span:not(.dark-preview-text){-webkit-text-stroke:.8px #f7f7fa;text-shadow:0 1px 3px #fff}
+@media(min-width:901px){body .clean-header strong{font-size:26px}}
+@media(min-width:481px) and (max-width:900px){body .clean-header strong{font-size:19px}}
