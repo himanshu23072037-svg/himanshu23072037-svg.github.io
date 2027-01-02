@@ -463,3 +463,25 @@ body .nova-music-mini button{padding:7px;min-width:0}
 .nova-music-mini svg{width:16px;height:16px}
 body .nova-music-mini .nova-mini-title{border:0;text-align:left;background:transparent}
 @media(max-width:480px){body .nova-music-veil>section.nova-music-panel{padding:15px;gap:9px}.nova-music-mini{bottom:8px;right:8px}}
+
+/* Dedicated Music Player page: player and playlists, never a modal. */
+.nova-music-page{display:grid;grid-template-columns:minmax(0, .9fr) minmax(0,1.1fr);gap:16px;align-items:start;width:100%}
+body .nova-music-page>section{display:grid;gap:14px;padding:20px;min-width:0;margin:0}
+body .nova-music-page h2{margin:0;font-size:19px}
+.nova-music-page .nova-music-now{min-height:108px}
+.nova-music-page .nova-music-art{width:72px;height:72px}
+.nova-music-page .nova-music-art svg{width:32px;height:32px}
+.nova-music-page .nova-music-title strong{font-size:20px}
+body .nova-music-page input[type=range]{width:100%;accent-color:var(--tone);padding:0;min-height:16px}
+body .nova-music-page .nova-add-music{color:var(--page);background:var(--tone);border-color:var(--tone);font-weight:600;padding:9px 12px}
+.nova-playlist-tools{display:grid;gap:10px}
+.nova-playlist-tools label{display:grid;gap:5px;font-size:13px}
+.nova-playlist-tools select,.nova-playlist-tools input{width:100%;min-width:0}
+.nova-playlist-create{display:flex;align-items:center;gap:8px;min-width:0}
+.nova-playlist-create>input,.nova-playlist-create>select{flex:1;min-width:0}
+.nova-playlist-create>button{flex-shrink:0;white-space:nowrap}
+.nova-music-page .nova-music-list{max-height:min(450px,55vh)}
+.nova-music-page .nova-music-list>p{padding:20px;text-align:center;color:var(--sub)}
+.nova-music-page .nova-music-track{padding:7px}
+.nova-music-page input[type=file][hidden]{display:none!important}
+@media(max-width:760px){.nova-music-page{grid-template-columns:1fr}body .nova-music-page>section{padding:14px}.nova-playlist-create{flex-wrap:wrap}}
