@@ -415,3 +415,17 @@ body .scenic-theme-choices .nova-choice-wrap>button:not(.nova-choice-delete){pad
 body .scenic-theme-choices .nova-choice-wrap .scenic-theme-name{padding-right:27px}
 body .themes.walls .nova-choice-wrap>button:not(.nova-choice-delete){padding-right:0}
 .nova-restore-choices{margin:5px 0 12px;display:block}
+
+/* Break log actions and cancel without saving. */
+body .nova-break-action{border:1px solid currentColor;border-radius:7px;color:inherit;background:transparent;padding:5px 9px;font-size:12px;white-space:nowrap;min-height:28px;box-shadow:none}
+body .nova-break-action:hover{background:var(--chip)}
+body .hero-break,body .restClock{flex-wrap:wrap;gap:8px}
+body .hero .hero-break .nova-break-action{color:inherit;text-shadow:none}
+body .nova-break-delete{padding:5px;min-width:32px;min-height:32px;display:inline-grid;place-items:center;background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:8px}
+body .nova-break-delete svg{width:16px;height:16px}
+body .nova-break-delete:hover{color:#e46b79;border-color:#e46b79}
+body .break-history tbody td:nth-child(3){color:var(--tone)}
+body .break-history tbody td:last-child{text-align:right}
+.nova-live-break{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:12px;background:var(--chip)}
+.nova-live-break strong{display:block;font-variant-numeric:tabular-nums;margin-top:3px}
+@media(max-width:480px){body .break-history :is(td,th){font-size:12px;padding-inline:4px}}
