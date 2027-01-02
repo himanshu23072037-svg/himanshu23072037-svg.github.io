@@ -375,3 +375,14 @@ body .home-quote[data-glow=true]{background:linear-gradient(105deg,color-mix(in 
  body main.clean-main[data-orbit-page="5"] .overview-panel{gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
  body main.clean-main[data-orbit-page="6"] .break-history :is(td,th){padding-block:10px}
 }
+
+/* The homepage date and exam countdown sit beside one another, matching Studied Today. */
+.home-status-group{display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-width:0}
+body .home-heading{align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.home-status-group .today-top-total{min-height:58px;width:auto;max-width:100%;border-color:var(--line)}
+.home-status-group .today-top-value strong{font-size:19px;white-space:nowrap}
+.home-status-group .today-top-value small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}
+.home-status-group .home-exam-card .today-top-value strong{color:var(--tone)}
+.home-status-group .home-exam-empty{cursor:pointer;text-align:left;color:var(--ink)}
+.home-status-group .home-exam-empty .today-top-value strong{font-size:17px}
+@media(max-width:700px){.home-status-group{gap:7px}.home-status-group .today-top-total{min-height:48px;padding:7px 9px}.home-status-group .today-top-value strong{font-size:16px}.home-status-group .today-top-value small{max-width:155px}.home-status-group .home-exam-empty .today-top-value strong{font-size:15px}}
